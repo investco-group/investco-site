@@ -1,44 +1,41 @@
 /* Handles navigation toggles, mobile menu, language switching, and contact form submission. */
 
 /*
- * CONTACT FORM SETUP
- * The original site used Site123's built-in message system. On your own hosting,
- * paste a form endpoint below (e.g. a free Formspree form: https://formspree.io/f/xxxxxxx
- * or a Web3Forms / your own backend URL that accepts JSON POST).
- * If left empty, the form opens the visitor's email app addressed to CONTACT_EMAIL.
+ * CONTACT FORM
+ * Messages are delivered to CONTACT_EMAIL through FormSubmit (https://formsubmit.co),
+ * a free service that needs no account. The very first message triggers a one-time
+ * activation email to CONTACT_EMAIL: open it and click "Activate Form", after that
+ * every message arrives normally.
+ * Success is shown only when the service confirms delivery; otherwise the visitor
+ * sees an error with the email and phone so the enquiry is never lost silently.
  */
-var FORM_ENDPOINT = "";
 var CONTACT_EMAIL = "info@investco-group.com";
+var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
 
 window.MessagesSystem = {
     submit: function (fields, formEl) {
-        if (FORM_ENDPOINT) {
-            var payload = {};
-            fields.forEach(function (field) {
-                payload[field.label] = field.value;
+        var payload = {};
+        fields.forEach(function (field) {
+            payload[field.label] = field.value;
+        });
+        payload._subject = "INVESTCO GROUP website enquiry - " + formEl.name.value;
+        payload._replyto = formEl.email.value;
+        payload._template = "table";
+        payload._honey = formEl._honey ? formEl._honey.value : "";
+        payload._url = window.location.href;
+        return fetch(FORM_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload),
+        })
+            .then(function (res) {
+                return res.json().catch(function () {
+                    return {};
+                }).then(function (data) {
+                    var ok = res.ok && (data.success === true || data.success === "true");
+                    return { success: ok };
+                });
             });
-            payload._replyto = formEl.email.value;
-            return fetch(FORM_ENDPOINT, {
-                method: "POST",
-                headers: { "Content-Type": "application/json", Accept: "application/json" },
-                body: JSON.stringify(payload),
-            }).then(function (res) {
-                return { success: res.ok };
-            });
-        }
-        var body = fields
-            .map(function (field) {
-                return field.label + ": " + field.value;
-            })
-            .join("\n");
-        window.location.href =
-            "mailto:" +
-            CONTACT_EMAIL +
-            "?subject=" +
-            encodeURIComponent("INVESTCO GROUP - " + formEl.name.value) +
-            "&body=" +
-            encodeURIComponent(body);
-        return Promise.resolve({ success: true });
     },
 };
 

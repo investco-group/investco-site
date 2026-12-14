@@ -12,7 +12,7 @@
     --dark-bg: #0b3d2e;
     --footer-bg: #08301f;
     --text-color: #2e2e2e;
-    --text-muted: #6e6e6e;
+    --text-muted: #5a5a5a; /* was #6e6e6e: now 4.5:1+ on every light surface */
     --text-on-dark: #f7f5ee;
     --text-on-dark-muted: rgba(247, 245, 238, 0.7);
     --border-color: rgba(11, 61, 46, 0.14);

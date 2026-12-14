@@ -1,0 +1,90 @@
+/* Readability and touch fixes (loaded last on every page).
+   - Text meets WCAG AA contrast (4.5:1 body, 3:1 large).
+   - Gold stays the brand colour on dark surfaces; on light surfaces gold *text*
+     uses a deeper gold so it stays readable.
+   - Every tap target is at least 44x44px on touch screens. */
+
+:root {
+    --accent-text: #7d5f27; /* gold for small text on light backgrounds: 5.4:1 on #f7f5ee */
+    --accent-text-large: #94743a; /* gold for large text on light backgrounds: >3:1 */
+}
+
+/* Logo tagline "مجموعة أعمال": was 9.6px */
+[data-i18n="brand.tagline"] {
+    font-size: 0.75rem !important;
+    letter-spacing: 0.12em !important;
+}
+.site-header [data-i18n="brand.tagline"] {
+    color: var(--accent-text) !important;
+}
+
+/* Form placeholders: were #9a9a9a (2.8:1) */
+.field-input::placeholder,
+input::placeholder,
+textarea::placeholder {
+    color: #6b6b6b;
+}
+
+/* Gold text sitting on light surfaces */
+[data-i18n="header.menuLabel"],
+.nav-dropdown-link:hover,
+.nav-close-link:hover,
+.nav-close-link:focus-visible,
+.nav-dropdown-link:focus-visible,
+[data-i18n="world.kicker"],
+[data-i18n="news.kicker"],
+.nav-dropdown-all,
+.news-date,
+.world-feed-note-link,
+.roadmap-cta-label,
+.site-header .nav-link:hover,
+.site-header .nav-link:focus-visible,
+nav[aria-label="مسار التنقل"] a:hover,
+nav[aria-label="Breadcrumb"] a:hover {
+    color: var(--accent-text) !important;
+}
+.sector-wordmark-suffix {
+    color: var(--accent-text-large);
+}
+.cert-aside .text-\[var\(--accent-color\)\],
+.accred-panel .text-\[var\(--accent-color\)\] {
+    color: var(--accent-text) !important;
+}
+
+/* Touch targets: at least 44x44px on phones and tablets */
+@media (pointer: coarse), (max-width: 767px) {
+    .site-header a[href="index.html"].flex,
+    .lang-toggle,
+    .btn-pill,
+    .hero-slide-control,
+    .hero-slider-dot,
+    .hero-slider-nav,
+    .footer-social-link,
+    .to-top,
+    .site-header a.flex.items-center,
+    .site-header a.inline-flex.items-center {
+        min-width: 44px !important;
+        min-height: 44px !important;
+        width: auto;
+    }
+    .hero-slide-control,
+    .hero-slider-dot,
+    .hero-slider-nav,
+    .to-top {
+        width: 44px !important;
+        height: 44px !important;
+    }
+    .footer-link,
+    .cert-item-link,
+    .world-feed-note-link,
+    nav[aria-label="مسار التنقل"] a,
+    nav[aria-label="Breadcrumb"] a,
+    #contact a[href^="mailto:"],
+    #contact a[href^="tel:"],
+    #contact a[href*="wa.me"],
+    #contact a[href*="whatsapp"] {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+}

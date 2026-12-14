@@ -6,14 +6,14 @@
         <title>خدمات التأهيل في الصحة والسلامة المهنية في الأردن | INVESTCO GROUP</title>
         <meta
             name="description"
-            content="خدمات التأهيل والتدريب في الصحة والسلامة المهنية من INVESTCO GROUP: تدريب العاملين، تأهيل المنشآت لأنظمة السلامة ISO 45001، تقييم المخاطر في بيئة العمل، والإس..."
+            content="تدريب وتأهيل في الصحة والسلامة المهنية من INVESTCO Safe: تأهيل المنشآت لنظام ISO 45001، تقييم المخاطر، وتدريب العاملين في الأردن."
         />
         <meta name="keywords" content="الصحة والسلامة المهنية الأردن" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="خدمات التأهيل في الصحة والسلامة المهنية في الأردن | INVESTCO GROUP" />
         <meta
             property="og:description"
-            content="خدمات التأهيل والتدريب في الصحة والسلامة المهنية من INVESTCO GROUP: تدريب العاملين، تأهيل المنشآت لأنظمة السلامة ISO 45001، تقييم المخاطر في بيئة العمل، والإس..."
+            content="تدريب وتأهيل في الصحة والسلامة المهنية من INVESTCO Safe: تأهيل المنشآت لنظام ISO 45001، تقييم المخاطر، وتدريب العاملين في الأردن."
         />
         <meta property="og:site_name" content="INVESTCO GROUP" />
         <meta property="og:image" content="https://investco-group.com/assets/img/1200_697a144f426c0.jpg" />
@@ -21,7 +21,7 @@
         <meta name="twitter:title" content="خدمات التأهيل في الصحة والسلامة المهنية في الأردن | INVESTCO GROUP" />
         <meta
             name="twitter:description"
-            content="خدمات التأهيل والتدريب في الصحة والسلامة المهنية من INVESTCO GROUP: تدريب العاملين، تأهيل المنشآت لأنظمة السلامة ISO 45001، تقييم المخاطر في بيئة العمل، والإس..."
+            content="تدريب وتأهيل في الصحة والسلامة المهنية من INVESTCO Safe: تأهيل المنشآت لنظام ISO 45001، تقييم المخاطر، وتدريب العاملين في الأردن."
         />
         <link rel="canonical" href="https://investco-group.com/sector-safety.html" />
         <meta property="og:url" content="https://investco-group.com/sector-safety.html" />
@@ -32,8 +32,7 @@
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content="#0b3d2e" />
-        <script src="assets/js/media-fallback.js"></script>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="stylesheet" href="assets/css/tailwind.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
@@ -46,6 +45,7 @@
         <link rel="stylesheet" href="assets/css/components.css" />
         <link rel="stylesheet" href="assets/css/layout.css" />
         <link rel="stylesheet" href="assets/css/refresh.css" />
+        <link rel="stylesheet" href="assets/css/fixes.css" />
     </head>
     <body class="min-h-screen bg-[var(--background-color)] text-[var(--text-color)]">
         <header class="site-header fixed left-0 right-0 top-0 z-40">
@@ -229,7 +229,6 @@
             <section class="section-pad bg-[var(--surface-color)] px-5 sm:px-8">
                 <div class="mx-auto max-w-6xl">
                     <div class="mx-auto max-w-3xl text-center">
-                        <p class="kicker" data-i18n="sector.services.kicker">خدمات القطاع</p>
                         <h2 class="section-title mt-4" data-i18n="ohs.servicesTitle">خدمات التأهيل والتدريب</h2>
                     </div>
                     <div class="mt-14 grid gap-5 sm:grid-cols-2">
@@ -270,7 +269,6 @@
             <section class="section-pad on-dark bg-[var(--dark-bg)] px-5 sm:px-8">
                 <div class="mx-auto max-w-6xl">
                     <div class="mx-auto max-w-3xl text-center">
-                        <p class="kicker" data-i18n="sector.highlights.kicker">ما يميّزنا</p>
                         <h2 class="section-title mt-4" data-i18n="ohs.highlightsTitle">ما يميّز قطاع التأهيل في الصحة والسلامة المهنية</h2>
                     </div>
                     <div class="mt-14 grid gap-5 sm:grid-cols-3">
@@ -296,7 +294,6 @@
             <section id="contact" class="section-pad on-dark bg-[var(--dark-bg)] px-5 sm:px-8">
                 <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-center">
                     <div>
-                        <p class="kicker" data-i18n="contact.kicker">تواصل معنا</p>
                         <h2 class="section-title mt-4" data-i18n="contact.title">لنبدأ حوارًا حول فرص التعاون</h2>
                         <p class="section-lead mt-6" data-i18n="contact.intro">
                             سواء كنت مهتمًا بالتعاون مع إحدى شركاتنا أو بالانضمام إلى المجموعة، أرسل لنا رسالتك وسيتواصل معك فريقنا في أقرب
@@ -372,6 +369,7 @@
                         </div>
                     </div>
                     <form id="contactForm" class="contact-card" novalidate="">
+                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0">
                         <div class="grid gap-5 sm:grid-cols-2">
                             <div>
                                 <label for="contactName" class="form-label" data-i18n="form.name">الاسم</label
