@@ -74,19 +74,51 @@ def svg(current=None):
     return "".join(parts)
 
 
+PRIZE_R = 262          # wheel radius in SVG units
+PRIZE_LABEL_R = 0.265  # names sit at 0.6 R: far enough from the dividers that an upright name never touches one
+
+
+def prize_svg():
+    """A simple prize wheel: six segments in two greens, thin gold dividers, a gold rim
+    with eighteen pegs (one 'tick' each as they pass the pointer), the logo hub."""
+    R = PRIZE_R
+    p = ['<svg class="ros-svg prize-svg" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false">']
+    p.append(f'<circle class="prize-rim" r="{R + 14}"/>')
+    for i in range(6):
+        a0, a1 = -120 + 60 * i, -60 + 60 * i
+        x0, y0 = _pt(a0, R)
+        x1, y1 = _pt(a1, R)
+        p.append(f'<path class="ros-petal prize-seg prize-seg-{i % 2}" data-petal="{i}" '
+                 f'd="M0,0 L{_f(x0)},{_f(y0)} A{R},{R} 0 0 1 {_f(x1)},{_f(y1)}Z"/>')
+    for i in range(6):
+        x, y = _pt(-120 + 60 * i, R)
+        p.append(f'<line class="prize-divider" x1="0" y1="0" x2="{_f(x)}" y2="{_f(y)}"/>')
+    p.append(f'<circle class="prize-edge" r="{R}"/>')
+    # 18 pegs, 20 degrees apart, none at a segment's middle, so the wheel always
+    # comes to rest with the pointer between two pegs (like a real prize wheel)
+    for k in range(18):
+        x, y = _pt(-120 + 20 * k, R + 7)
+        p.append(f'<circle class="prize-peg" cx="{_f(x)}" cy="{_f(y)}" r="4.5"/>')
+    p.append('<circle class="ros-core prize-hub" r="72"/>')
+    p.append("</svg>")
+    return "".join(p)
+
+
 def rosette(prefix="", current=None, variant="hero"):
     """variant: 'hero' (with caption and intro), 'map' (caption without intro) or 'mini'."""
     cls = f"ros ros-{variant}"
     wheel = " data-wheel" if variant == "map" else ""
+    if variant == "map":
+        cls += " is-prize"
     out = [f'<div class="{cls}" data-rosette{wheel}>']
     out.append('<div class="ros-figure">')
-    out.append(svg(current))
+    out.append(prize_svg() if variant == "map" else svg(current))
     out.append(
         f'<a class="ros-centre" href="{prefix}index.html" aria-label="INVESTCO GROUP">'
         f'<img src="{prefix}assets/img/800_6af4327e5bd0c.jpg" alt="" width="96" height="96"/></a>'
     )
     for i, (slug, name, href, key) in enumerate(COMPANIES):
-        x, y = _pt(-90 + 60 * i, LABEL_R * 100)
+        x, y = _pt(-90 + 60 * i, (PRIZE_LABEL_R if variant == "map" else LABEL_R) * 100)
         attrs = f'class="ros-label{" is-current" if current == slug else ""}"'
         if current == slug:
             attrs += ' aria-current="page"'

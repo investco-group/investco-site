@@ -722,3 +722,219 @@ html[dir="ltr"] .ros-cap-more::after {
         min-height: 9rem;
     }
 }
+
+/* ==========================================================================
+   Prize wheel (home company wheel): six segments, gold dividers and pegs,
+   a pointer that kicks at every peg, with a "tick" sound (rosette-wheel.js)
+   ========================================================================== */
+.ros-map.is-prize {
+    width: min(100%, 34rem);
+}
+
+.ros-map.is-prize .ros-svg {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.ros-map.is-prize .ros-figure {
+    container-type: inline-size;
+}
+
+.prize-rim {
+    fill: var(--ros-gold);
+}
+
+.ros-map.is-prize .prize-seg {
+    stroke: none;
+    cursor: pointer;
+    transition: fill 220ms var(--ease-out);
+}
+
+.ros-map.is-prize .prize-seg-0 {
+    fill: var(--ros-green);
+}
+
+.ros-map.is-prize .prize-seg-1 {
+    fill: #145a43;
+}
+
+.ros-map.is-prize .prize-seg.is-lit {
+    fill: #1d6a50;
+}
+
+.prize-divider {
+    stroke: var(--ros-gold);
+    stroke-width: 2;
+}
+
+.prize-edge {
+    fill: none;
+    stroke: var(--ros-gold-bright);
+    stroke-width: 1.5;
+}
+
+.prize-peg {
+    fill: #f7f0dc;
+    stroke: #8a6a2e;
+    stroke-width: 1;
+}
+
+.ros-map.is-prize .prize-hub {
+    fill: var(--ros-green-deep);
+    stroke: var(--ros-gold);
+    stroke-width: 3;
+}
+
+.ros-map.is-prize .ros-centre {
+    width: 21%;
+    box-shadow: 0 0 0 2px rgba(198, 161, 91, 0.9);
+}
+
+/* names: upright, centred in their segment, sized with the wheel so they never touch a divider */
+.ros-map.is-prize .ros-label,
+.ros-map.is-prize .ros-label:hover,
+.ros-map.is-prize .ros-label:focus-visible,
+.ros-map.is-prize .ros-label.is-lit {
+    min-width: 0;
+    min-height: 0;
+    padding: 0.2em 0.3em;
+    background: none;
+    transform: translate(-50%, -50%);
+}
+
+.ros-map.is-prize .ros-brand {
+    font-size: 2cqw;
+    letter-spacing: 0.1em;
+    color: rgba(238, 244, 240, 0.72);
+}
+
+.ros-map.is-prize .ros-name {
+    margin-top: 0.1em;
+    font-size: 4cqw;
+    color: var(--ros-gold-bright);
+}
+
+.ros-map.is-prize .ros-label.is-lit .ros-name {
+    color: #fff;
+}
+
+.ros-map.is-prize .ros-label.is-lit .ros-brand {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* the pointer: a gold tongue resting on the rim, it kicks when a peg passes */
+.ros-map.is-prize .ros-pointer {
+    top: -1.2%;
+    width: 7%;
+    height: 9%;
+    border: 0;
+    background: var(--ros-gold);
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+    transform: translateX(-50%);
+    transform-origin: 50% 0;
+    filter: drop-shadow(0 2px 2px rgba(7, 42, 31, 0.35));
+}
+
+.ros-map.is-prize .ros-pointer.kick-r {
+    animation: prize-kick-r 140ms var(--ease-out);
+}
+
+.ros-map.is-prize .ros-pointer.kick-l {
+    animation: prize-kick-l 140ms var(--ease-out);
+}
+
+@keyframes prize-kick-r {
+    30% {
+        transform: translateX(-50%) rotate(-16deg);
+    }
+}
+
+@keyframes prize-kick-l {
+    30% {
+        transform: translateX(-50%) rotate(16deg);
+    }
+}
+
+/* mute / unmute */
+.ros-sound {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-top: 0.25rem;
+    border: 1px solid rgba(11, 61, 46, 0.2);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ros-green);
+    cursor: pointer;
+    transition:
+        background-color 180ms var(--ease-out),
+        transform 160ms var(--ease-out);
+}
+
+.ros-sound:hover {
+    background: rgba(198, 161, 91, 0.14);
+}
+
+.ros-sound:active {
+    transform: scale(0.94);
+}
+
+/* entrance: the wheel arrives with a quarter turn, then the names land in a wave */
+@media (prefers-reduced-motion: no-preference) {
+    .ros-map.is-prize.will-draw .ros-svg {
+        opacity: 0;
+    }
+
+    .ros-map.is-prize.is-inview .ros-svg {
+        opacity: 1;
+        animation: prize-in 800ms var(--ease-out) backwards;
+    }
+
+    .ros-map.is-prize.is-inview .prize-seg,
+    .ros-map.is-prize.is-inview .ros-petal {
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+        animation: none;
+    }
+
+    .ros-map.is-prize.is-inview .ros-centre {
+        animation: ros-centre-in 500ms var(--ease-out) 250ms backwards;
+    }
+
+    .ros-map.is-prize.is-inview .ros-label {
+        animation: ros-label-in 450ms var(--ease-out) backwards;
+    }
+
+    .ros-map.is-prize.is-inview .ros-label[data-petal="0"] { animation-delay: 500ms; }
+    .ros-map.is-prize.is-inview .ros-label[data-petal="1"] { animation-delay: 560ms; }
+    .ros-map.is-prize.is-inview .ros-label[data-petal="2"] { animation-delay: 610ms; }
+    .ros-map.is-prize.is-inview .ros-label[data-petal="3"] { animation-delay: 650ms; }
+    .ros-map.is-prize.is-inview .ros-label[data-petal="4"] { animation-delay: 680ms; }
+    .ros-map.is-prize.is-inview .ros-label[data-petal="5"] { animation-delay: 700ms; }
+}
+
+@keyframes prize-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95) rotate(-90deg);
+    }
+}
+
+@media (max-width: 639px) {
+    .ros-map.is-prize {
+        width: 100%;
+    }
+
+    .ros-map.is-prize .ros-brand {
+        font-size: 2.4cqw;
+        letter-spacing: 0.04em;
+    }
+
+    .ros-map.is-prize .ros-name {
+        font-size: 4.6cqw;
+    }
+}
