@@ -1,0 +1,8 @@
+exclude:
+  - PRODUCT.md
+  - DESIGN.md
+  - README.md
+  - tools
+  - download-media.sh
+  - download-media.ps1
+  - download-media.bat

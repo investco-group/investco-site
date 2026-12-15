@@ -49,6 +49,7 @@
         <link rel="stylesheet" href="assets/css/refresh.css" />
         <link rel="stylesheet" href="assets/css/fixes.css" />
         <link rel="stylesheet" href="assets/css/motion.css" />
+        <link rel="stylesheet" href="assets/css/rosette.css" />
     </head>
     <body class="min-h-screen bg-[var(--background-color)] text-[var(--text-color)]">
         <header class="site-header fixed left-0 right-0 top-0 z-40">
@@ -181,88 +182,22 @@
 
         <main id="top" class="home-page">
             <!-- Homepage hero section with stacked text and media. -->
-            <section class="hero-section px-5 sm:px-8">
-                <div class="hero-grid mx-auto w-full max-w-6xl">
-                    <div class="text-center">
-                        <p class="kicker" data-i18n="hero.kicker">مجموعة أعمال أردنية</p>
-                        <h1 class="hero-title mt-5" data-i18n="hero.title">شركات متخصّصة برؤية واحدة</h1>
-                        <p class="section-lead mx-auto mt-6 max-w-[760px]" data-i18n="hero.subtitle">
+            <section class="hero-section ros-hero px-5 sm:px-8">
+                <div class="ros-hero-grid mx-auto w-full max-w-6xl">
+                    <div class="ros-hero-copy">
+                        <h1 class="hero-title" data-i18n="hero.title">شركات متخصّصة برؤية واحدة</h1>
+                        <p class="ros-tagline"><span data-i18n="hero.kicker">مجموعة أعمال أردنية</span><span class="ros-slogan" dir="ltr" lang="en">Creating Value, Building Compliance</span></p>
+                        <p class="section-lead ros-lead" data-i18n="hero.subtitle">
                             نربط في INVESTCO GROUP شركات متخصصة في مجالات متعددة، لتقديم منظومة خدمات متكاملة وتعزيز التعاون وخلق فرص أعمال
                             وشراكات تدعم النمو المستدام.
                         </p>
-                        <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                            <a href="#sectors" class="btn-pill btn-gold w-full sm:w-auto" data-i18n="hero.cta1">تعرّف على قطاعاتنا</a
-                            ><a href="#contact" class="btn-pill btn-dark w-full sm:w-auto" data-i18n="hero.cta2">تواصل معنا</a>
+                        <div class="ros-actions">
+                            <a href="#contact" class="btn-pill btn-gold" data-i18n="hero.cta2">تواصل معنا</a
+                            ><a href="tel:+962795340107" class="ros-phone" dir="ltr"><i class="fa-solid fa-phone" aria-hidden="true"></i>+962 79 534 0107</a
+                            ><a href="#sectors" class="ros-textlink" data-i18n="hero.cta1">تعرّف على قطاعاتنا</a>
                         </div>
                     </div>
-                    <div class="hero-media hero-slider" id="heroSlider">
-                        <div class="hero-slide is-active" data-hero-slide="" aria-hidden="false">
-                            <video class="hero-slide-media" autoplay="" muted="" playsinline="" preload="metadata" poster="assets/img/hero-poster.jpg">
-                                <source src="assets/video/hero-720.mp4" type="video/mp4" />
-                            </video>
-                            <div class="hero-slide-controls">
-                                <button
-                                    type="button"
-                                    class="hero-slide-control hero-slide-playpause"
-                                    aria-pressed="false"
-                                    aria-label="إيقاف مؤقت أو تشغيل الفيديو"
-                                    data-i18n-aria="hero.playToggle"
-                                >
-                                    <i class="fa-solid fa-pause" aria-hidden="true"></i></button
-                                ><button
-                                    type="button"
-                                    class="hero-slide-control hero-slide-sound"
-                                    aria-pressed="true"
-                                    aria-label="تشغيل أو كتم صوت الفيديو"
-                                    data-i18n-aria="hero.soundToggle"
-                                >
-                                    <i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button
-                                ><button
-                                    type="button"
-                                    class="hero-slide-control hero-slide-fullscreen"
-                                    aria-label="عرض بملء الشاشة"
-                                    data-i18n-aria="hero.fullscreen"
-                                >
-                                    <i class="fa-solid fa-expand" aria-hidden="true"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="hero-slide" data-hero-slide="" aria-hidden="true">
-                            <img class="hero-slide-media" alt="شعار INVESTCO GROUP" src="assets/img/1200_6b0cc483bbed2.jpg" />
-                        </div>
-                        <button
-                            type="button"
-                            class="hero-slider-nav hero-slider-prev"
-                            aria-label="الشريحة السابقة"
-                            data-i18n-aria="hero.prev"
-                        >
-                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button
-                        ><button
-                            type="button"
-                            class="hero-slider-nav hero-slider-next"
-                            aria-label="الشريحة التالية"
-                            data-i18n-aria="hero.next"
-                        >
-                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                        </button>
-                        <div class="hero-slider-dots">
-                            <button
-                                type="button"
-                                class="hero-slider-dot is-active"
-                                data-slider-dot=""
-                                aria-current="true"
-                                aria-label="الفيديو التعريفي"
-                                data-i18n-aria="hero.slide1"
-                            ></button
-                            ><button
-                                type="button"
-                                class="hero-slider-dot"
-                                data-slider-dot=""
-                                aria-label="شعار المجموعة"
-                                data-i18n-aria="hero.slide2"
-                            ></button>
-                        </div>
-                    </div>
+                    <div class="ros ros-hero" data-rosette><div class="ros-figure"><svg class="ros-svg" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false"><defs><clipPath id="rosClip"><circle r="190"/></clipPath></defs><g class="ros-construct" clip-path="url(#rosClip)"><circle cx="0" cy="-190" r="190" pathLength="1"/><circle cx="164.54" cy="-95" r="190" pathLength="1"/><circle cx="164.54" cy="95" r="190" pathLength="1"/><circle cx="0" cy="190" r="190" pathLength="1"/><circle cx="-164.54" cy="95" r="190" pathLength="1"/><circle cx="-164.54" cy="-95" r="190" pathLength="1"/></g><circle class="ros-ring" r="190" pathLength="1"/><circle class="ros-ring ros-ring-outer" r="206" pathLength="1"/><polygon class="ros-hex" points="0,-190 164.54,-95 164.54,95 0,190 -164.54,95 -164.54,-95" pathLength="1"/><path class="ros-petal" data-petal="0" pathLength="1" d="M0,0 A190,190 0 0 1 0,-190 A190,190 0 0 1 0,0Z"/><circle class="ros-bead" data-petal="0" cx="0" cy="-190" r="5"/><path class="ros-petal" data-petal="1" pathLength="1" d="M0,0 A190,190 0 0 1 164.54,-95 A190,190 0 0 1 0,0Z"/><circle class="ros-bead" data-petal="1" cx="164.54" cy="-95" r="5"/><path class="ros-petal" data-petal="2" pathLength="1" d="M0,0 A190,190 0 0 1 164.54,95 A190,190 0 0 1 0,0Z"/><circle class="ros-bead" data-petal="2" cx="164.54" cy="95" r="5"/><path class="ros-petal" data-petal="3" pathLength="1" d="M0,0 A190,190 0 0 1 0,190 A190,190 0 0 1 0,0Z"/><circle class="ros-bead" data-petal="3" cx="0" cy="190" r="5"/><path class="ros-petal" data-petal="4" pathLength="1" d="M0,0 A190,190 0 0 1 -164.54,95 A190,190 0 0 1 0,0Z"/><circle class="ros-bead" data-petal="4" cx="-164.54" cy="95" r="5"/><path class="ros-petal" data-petal="5" pathLength="1" d="M0,0 A190,190 0 0 1 -164.54,-95 A190,190 0 0 1 0,0Z"/><circle class="ros-bead" data-petal="5" cx="-164.54" cy="-95" r="5"/><circle class="ros-core" r="51.3"/></svg><a class="ros-centre" href="index.html" aria-label="INVESTCO GROUP"><img src="assets/img/800_6af4327e5bd0c.jpg" alt="" width="96" height="96"/></a><a class="ros-label" href="sector-certification.html" data-petal="0" style="left:50%;top:8.5%" data-i18n-aria="sectors.0.title" aria-label="الشهادات والجودة"><span class="ros-brand" dir="ltr">INVESTCO</span><span class="ros-name" dir="ltr">Cert</span></a><a class="ros-label" href="sector-technology.html" data-petal="1" style="left:85.94%;top:29.25%" data-i18n-aria="sectors.1.title" aria-label="التكنولوجيا"><span class="ros-brand" dir="ltr">INVESTCO</span><span class="ros-name" dir="ltr">Tech</span></a><a class="ros-label" href="sector-marketing.html" data-petal="2" style="left:85.94%;top:70.75%" data-i18n-aria="sectors.2.title" aria-label="التسويق"><span class="ros-brand" dir="ltr">INVESTCO</span><span class="ros-name" dir="ltr">Mark</span></a><a class="ros-label" href="sector-safety.html" data-petal="3" style="left:50%;top:91.5%" data-i18n-aria="sectors.4.title" aria-label="خدمات التأهيل في مجال الصحة والسلامة المهنية"><span class="ros-brand" dir="ltr">INVESTCO</span><span class="ros-name" dir="ltr">Safe</span></a><a class="ros-label" href="sector-food.html" data-petal="4" style="left:14.06%;top:70.75%" data-i18n-aria="sectors.5.title" aria-label="الأغذية والمشروبات"><span class="ros-brand" dir="ltr">INVESTCO</span><span class="ros-name" dir="ltr">F&amp;B</span></a><a class="ros-label" href="sector-trade.html" data-petal="5" style="left:14.06%;top:29.25%" data-i18n-aria="sectors.3.title" aria-label="التجارة"><span class="ros-brand" dir="ltr">INVESTCO</span><span class="ros-name" dir="ltr">Trade</span></a></div><div class="ros-caption" aria-live="polite"><p class="ros-cap is-shown" data-cap="-1" data-i18n="sectors.intro">تضم المجموعة شركات تعمل في قطاعات حيوية متكاملة، تخدم الأفراد والمنشآت بمعايير احترافية عالية.</p><p class="ros-cap" data-cap="0"><strong data-i18n="sectors.0.title">الشهادات والجودة</strong><span data-i18n="sectors.0.desc">حلول الاعتماد وإدارة الجودة وضمان المطابقة للمعايير المحلية والدولية.</span></p><p class="ros-cap" data-cap="1"><strong data-i18n="sectors.1.title">التكنولوجيا</strong><span data-i18n="sectors.1.desc">خدمات تقنية وحلول رقمية تدعم التحول الرقمي وكفاءة الأعمال.</span></p><p class="ros-cap" data-cap="2"><strong data-i18n="sectors.2.title">التسويق</strong><span data-i18n="sectors.2.desc">استراتيجيات تسويق متكاملة تبني العلامة التجارية وتوسّع الوصول.</span></p><p class="ros-cap" data-cap="3"><strong data-i18n="sectors.4.title">خدمات التأهيل في مجال الصحة والسلامة المهنية</strong><span data-i18n="sectors.4.desc">برامج تأهيل وتدريب في الصحة والسلامة المهنية وتهيئة بيئات عمل آمنة.</span></p><p class="ros-cap" data-cap="4"><strong data-i18n="sectors.5.title">الأغذية والمشروبات</strong><span data-i18n="sectors.5.desc">مشاريع ضيافة وأغذية ومشروبات بمعايير جودة عالية.</span></p><p class="ros-cap" data-cap="5"><strong data-i18n="sectors.3.title">التجارة</strong><span data-i18n="sectors.3.desc">أنشطة تجارية وتوزيع منتجات وخدمات بمعايير احترافية موثوقة.</span></p></div></div>
                 </div>
             </section>
             <!-- Homepage combined section for group companies and sectors. -->
@@ -362,6 +297,76 @@
                             نؤمن بأن التعاون بين الشركات يخلق قيمة مضاعفة، لذلك نعمل على تعزيز الشراكات وبناء فرص أعمال تدعم التوسع والنمو
                             المستدام، مع الحفاظ على تخصص كل شركة واستقلاليتها.
                         </p>
+                    </div>
+                    <div class="ros-film mt-14">
+                        <div class="hero-media hero-slider" id="heroSlider">
+                        <div class="hero-slide is-active" data-hero-slide="" aria-hidden="false">
+                            <video class="hero-slide-media" autoplay="" muted="" playsinline="" preload="metadata" poster="assets/img/hero-poster.jpg">
+                                <source src="assets/video/hero-720.mp4" type="video/mp4" />
+                            </video>
+                            <div class="hero-slide-controls">
+                                <button
+                                    type="button"
+                                    class="hero-slide-control hero-slide-playpause"
+                                    aria-pressed="false"
+                                    aria-label="إيقاف مؤقت أو تشغيل الفيديو"
+                                    data-i18n-aria="hero.playToggle"
+                                >
+                                    <i class="fa-solid fa-pause" aria-hidden="true"></i></button
+                                ><button
+                                    type="button"
+                                    class="hero-slide-control hero-slide-sound"
+                                    aria-pressed="true"
+                                    aria-label="تشغيل أو كتم صوت الفيديو"
+                                    data-i18n-aria="hero.soundToggle"
+                                >
+                                    <i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button
+                                ><button
+                                    type="button"
+                                    class="hero-slide-control hero-slide-fullscreen"
+                                    aria-label="عرض بملء الشاشة"
+                                    data-i18n-aria="hero.fullscreen"
+                                >
+                                    <i class="fa-solid fa-expand" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-slide" data-hero-slide="" aria-hidden="true">
+                            <img class="hero-slide-media" alt="شعار INVESTCO GROUP" src="assets/img/1200_6b0cc483bbed2.jpg" />
+                        </div>
+                        <button
+                            type="button"
+                            class="hero-slider-nav hero-slider-prev"
+                            aria-label="الشريحة السابقة"
+                            data-i18n-aria="hero.prev"
+                        >
+                            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button
+                        ><button
+                            type="button"
+                            class="hero-slider-nav hero-slider-next"
+                            aria-label="الشريحة التالية"
+                            data-i18n-aria="hero.next"
+                        >
+                            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                        <div class="hero-slider-dots">
+                            <button
+                                type="button"
+                                class="hero-slider-dot is-active"
+                                data-slider-dot=""
+                                aria-current="true"
+                                aria-label="الفيديو التعريفي"
+                                data-i18n-aria="hero.slide1"
+                            ></button
+                            ><button
+                                type="button"
+                                class="hero-slider-dot"
+                                data-slider-dot=""
+                                aria-label="شعار المجموعة"
+                                data-i18n-aria="hero.slide2"
+                            ></button>
+                        </div>
+                    </div>
                     </div>
                     <div class="mt-14 grid gap-5 lg:grid-cols-2">
                         <article class="vm-card">
@@ -1138,5 +1143,6 @@
         <script src="assets/js/refresh.js"></script>
         <script src="assets/js/faq.js"></script>
         <script src="assets/js/hero-slider.js"></script>
+        <script src="assets/js/rosette.js" defer></script>
     </body>
 </html>

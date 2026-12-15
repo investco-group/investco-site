@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T19:15:19.275164Z",
+  "title": "Design System: INVESTCO GROUP",
+  "extensions": {
+    "colorMeta": {
+      "green-deep": {
+        "role": "primary",
+        "displayName": "Green Deep",
+        "canonical": "#072a1f",
+        "tonalRamp": [
+          "#041a13",
+          "#072a1f",
+          "#0b3d2e",
+          "#12503c",
+          "#1d6a50",
+          "#5f9a82",
+          "#b5d2c4",
+          "#eef4f0"
+        ]
+      },
+      "gold": {
+        "role": "secondary",
+        "displayName": "Gold",
+        "canonical": "#c6a15b",
+        "tonalRamp": [
+          "#3d2e12",
+          "#5e461c",
+          "#7d5f27",
+          "#a5803f",
+          "#c6a15b",
+          "#d9b871",
+          "#ead6a6",
+          "#f8f0de"
+        ]
+      },
+      "jade": {
+        "role": "neutral",
+        "displayName": "Jade",
+        "canonical": "#f3f6f2",
+        "tonalRamp": [
+          "#17241f",
+          "#2c3b34",
+          "#4d5a54",
+          "#7d8a84",
+          "#b4c1ba",
+          "#d5e0d9",
+          "#e6eee8",
+          "#f3f6f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero and page h1."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, start-aligned."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Rows, columns and list items."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Leads and paragraphs."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "INVESTCO wordmarks and rosette labels only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hanging-photo",
+        "value": "0 30px 60px -30px rgba(4, 26, 19, 0.55)",
+        "purpose": "Header photo overlapping the next section."
+      },
+      {
+        "name": "dropdown",
+        "value": "0 24px 50px -20px rgba(4, 26, 19, 0.45)",
+        "purpose": "Desktop dropdown panels."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Entrances, hovers, press."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Rosette construction lines drawing."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Phone menu opening."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action (contact).",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">تواصل معنا</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.75rem 1.6rem;border:1px solid #c6a15b;border-radius:8px;background:#c6a15b;color:#041a13;font-weight:600;text-decoration:none;transition:background-color .2s,transform .16s cubic-bezier(.23,1,.32,1)}.ds-btn-primary:hover{background:#d9b871;border-color:#d9b871}.ds-btn-primary:focus-visible{outline:2px solid #c6a15b;outline-offset:3px}.ds-btn-primary:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on light grounds.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">كل الخدمات</a>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;min-height:3rem;padding:.75rem 1.6rem;border:1px solid rgba(11,61,46,.26);border-radius:8px;color:#0b3d2e;font-weight:600;text-decoration:none}.ds-btn-outline:hover{background:#0b3d2e;color:#fff}.ds-btn-outline:focus-visible{outline:2px solid #c6a15b;outline-offset:3px}.ds-btn-outline:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Rosette Label",
+      "kind": "custom",
+      "refersTo": "rosette-label-current",
+      "description": "Company wordmark at a petal tip; solid gold when current.",
+      "html": "<a class=\"ds-ros-label\" href=\"#\"><span class=\"ds-b\">INVESTCO</span><span class=\"ds-n\">Cert</span></a>",
+      "css": ".ds-ros-label{display:inline-flex;flex-direction:column;align-items:center;min-width:44px;padding:.3rem .5rem;border-radius:8px;background:#072a1f;text-decoration:none;line-height:1.05}.ds-b{font:700 .69rem 'Playfair Display',serif;letter-spacing:.12em;color:rgba(226,238,231,.76)}.ds-n{font:700 1.15rem 'Playfair Display',serif;color:#c6a15b}.ds-ros-label:hover{background:rgba(198,161,91,.14)}.ds-ros-label:focus-visible{outline:2px solid #c6a15b;outline-offset:3px}"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Solid deep-green bar on every page.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">الرئيسية</a><a href=\"#\">عن المجموعة</a><a class=\"ds-cta\" href=\"#\">تواصل معنا</a></nav>",
+      "css": ".ds-nav{display:flex;gap:1.5rem;align-items:center;padding:1rem 1.5rem;background:#072a1f;border-bottom:1px solid rgba(198,161,91,.22)}.ds-nav a{color:rgba(226,238,231,.76);text-decoration:none}.ds-nav a:hover{color:#fff}.ds-nav a:focus-visible{outline:2px solid #c6a15b}.ds-nav .ds-cta{margin-inline-start:auto;padding:.6rem 1.2rem;border-radius:8px;background:#c6a15b;color:#041a13;font-weight:600}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "description": "Contact form input on green.",
+      "html": "<input class=\"ds-field\" placeholder=\"اسمك الكامل\">",
+      "css": ".ds-field{min-height:3rem;padding:.7rem 1rem;border:1px solid rgba(226,238,231,.2);border-radius:8px;background:rgba(4,26,19,.55);color:#fff}.ds-field::placeholder{color:rgba(226,238,231,.6)}.ds-field:focus{border-color:#c6a15b;outline:none;box-shadow:0 0 0 3px rgba(198,161,91,.25)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Six-Petal Rosette",
+    "overview": "INVESTCO GROUP is one centre with six companies around it, so the site draws exactly that: a hexafoil rosette from Arabic architectural geometry, constructed with compass circles and a hexagon, stroked in fine gold on deep green.",
+    "keyCharacteristics": [
+      "One rosette per page; geometry is structure and navigation, not ornament.",
+      "Gold strokes, never gold fills, except the lit petal (30% gold) and the current company label.",
+      "Start-aligned section headings closed by a gold rule ending in a small petal mark.",
+      "Small radii, hairline borders, almost no shadows.",
+      "Arabic-first (RTL) with full English (LTR) mirroring."
+    ],
+    "rules": [
+      {
+        "name": "The Line, Not Fill Rule",
+        "body": "Gold is a stroke. Large gold fills appear only on the primary button and the current company's label.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Cream Rule",
+        "body": "Light sections are cool jade-white or white, never warm cream.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep one rosette per page and light the current company's petal on sector and certificate pages.",
+      "Do use gold (#c6a15b) as line and as the single primary action; use Gold Ink (#7d5f27) for gold text on light grounds.",
+      "Do keep every data-i18n hook and test Arabic (RTL) and English (LTR).",
+      "Do keep radii at 6, 8 or 12px and borders at 1px."
+    ],
+    "donts": [
+      "Don't draw a six-pointed interlocking star (hexagram); the rosette is the six-petal hexafoil.",
+      "Don't put labels or chips above headings.",
+      "Don't use cream or warm-paper grounds, radial glows or coloured shadows on green.",
+      "Don't build page sections as grids of icon + heading + text cards.",
+      "Don't invent testimonials, client logos or statistics."
+    ]
+  }
+}
