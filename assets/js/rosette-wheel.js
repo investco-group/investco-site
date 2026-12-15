@@ -17,7 +17,9 @@
         var labels = Array.prototype.slice.call(ros.querySelectorAll(".ros-label"));
         if (!fig || !svg || !labels.length) return;
 
-        var R = 44; // label distance from centre, % of the box (the drawing is set a little smaller in CSS)
+        // label distance from centre, % of the box: inside the band on the seal,
+        // outside the drawing on the rosette (which CSS draws a little smaller)
+        var R = ros.classList.contains("is-seal") ? 30.33 : 44;
         var angle = 0; // degrees, clockwise
         var raf = null;
         var drag = null;

@@ -722,3 +722,167 @@ html[dir="ltr"] .ros-cap-more::after {
         min-height: 9rem;
     }
 }
+
+/* ==========================================================================
+   The official seal (replaces the rosette drawing on the home company wheel)
+   Same names, sizes, fonts, logo and wheel behaviour as the rosette.
+   ========================================================================== */
+.ros-map.is-seal .ros-svg {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.seal-edge {
+    fill: var(--ros-green);
+    stroke: var(--ros-gold);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.seal-ring {
+    fill: none;
+    stroke: var(--ros-gold);
+    stroke-width: 1;
+    opacity: 0.6;
+}
+
+.seal-ring-strong {
+    stroke-width: 2;
+    opacity: 1;
+}
+
+.seal-diamond {
+    fill: var(--ros-gold);
+}
+
+/* each company's slot in the band: invisible until it is the selected one */
+.ros-map.is-seal .seal-slot {
+    fill: rgba(198, 161, 91, 0);
+    stroke: none;
+    cursor: pointer;
+    transition: fill 220ms var(--ease-out);
+}
+
+.ros-map.is-seal .seal-slot.is-lit {
+    fill: rgba(198, 161, 91, 0.16);
+    stroke: none;
+}
+
+.ros-map.is-seal .ros-core {
+    fill: var(--ros-green-deep);
+    stroke: var(--ros-gold);
+    stroke-width: 1.5;
+}
+
+.ros-map.is-seal .ros-centre {
+    width: 21%;
+    box-shadow: 0 0 0 2px rgba(198, 161, 91, 0.9);
+}
+
+/* names on the green seal: same type and sizes, light colours */
+.ros-map.is-seal .ros-brand {
+    color: rgba(238, 244, 240, 0.78);
+}
+
+.ros-map.is-seal .ros-name {
+    color: var(--ros-gold-bright);
+}
+
+.ros-map.is-seal .ros-label:hover,
+.ros-map.is-seal .ros-label:focus-visible {
+    background: rgba(198, 161, 91, 0.14);
+}
+
+.ros-map.is-seal .ros-label.is-lit {
+    background: var(--ros-gold);
+}
+
+.ros-map.is-seal .ros-label.is-lit .ros-brand,
+.ros-map.is-seal .ros-label.is-lit .ros-name {
+    color: var(--ros-green-deep);
+}
+
+/* the pointer sits on the serrated edge, pointing in at the selected name */
+.ros-map.is-seal .ros-pointer {
+    top: 3.4%;
+    border-inline-width: 11px;
+    border-top-width: 16px;
+}
+
+.ros-map.is-seal .ros-figure {
+    filter: drop-shadow(0 18px 30px rgba(7, 42, 31, 0.22));
+}
+
+/* seal entrance: the seal arrives, its rings draw round, the logo settles,
+   then the six names land in a wave (shrinking gaps); about 1.2s */
+@media (prefers-reduced-motion: no-preference) {
+    .ros-map.is-seal.will-draw .ros-svg {
+        opacity: 0;
+    }
+
+    .ros-map.is-seal.is-inview .ros-svg {
+        opacity: 1;
+        animation: seal-in 620ms var(--ease-out) backwards;
+    }
+
+    .ros-map.is-seal.is-inview .seal-ring {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: ros-draw 900ms var(--ease-in-out) 120ms forwards;
+    }
+
+    .ros-map.is-seal.is-inview .seal-ring-strong {
+        animation-delay: 60ms;
+    }
+
+    .ros-map.is-seal.is-inview .seal-diamond {
+        animation: ros-fade 400ms var(--ease-out) 600ms backwards;
+    }
+
+    .ros-map.is-seal.is-inview .seal-slot {
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+        animation: none;
+    }
+
+    .ros-map.is-seal.is-inview .ros-centre {
+        animation: ros-centre-in 520ms var(--ease-out) 200ms backwards;
+    }
+
+    .ros-map.is-seal.is-inview .ros-label {
+        animation: ros-label-in 450ms var(--ease-out) backwards;
+    }
+
+    .ros-map.is-seal.is-inview .ros-label[data-petal="0"] { animation-delay: 450ms; }
+    .ros-map.is-seal.is-inview .ros-label[data-petal="1"] { animation-delay: 520ms; }
+    .ros-map.is-seal.is-inview .ros-label[data-petal="2"] { animation-delay: 580ms; }
+    .ros-map.is-seal.is-inview .ros-label[data-petal="3"] { animation-delay: 630ms; }
+    .ros-map.is-seal.is-inview .ros-label[data-petal="4"] { animation-delay: 670ms; }
+    .ros-map.is-seal.is-inview .ros-label[data-petal="5"] { animation-delay: 700ms; }
+
+    .ros-map.is-seal.is-inview .ros-pointer {
+        animation: seal-pointer-in 420ms var(--ease-out) 760ms backwards;
+    }
+}
+
+@keyframes seal-in {
+    from {
+        opacity: 0;
+        transform: scale(0.94) rotate(-24deg);
+    }
+}
+
+@keyframes seal-pointer-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -8px);
+    }
+}
+
+@media (max-width: 639px) {
+    .ros-map.is-seal .ros-label {
+        padding: 0.25rem 0.4rem;
+    }
+}

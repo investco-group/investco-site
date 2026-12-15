@@ -35,6 +35,7 @@ AR_DESCS = {
 
 R = 190.0          # rosette radius in SVG units (viewBox is -300..300)
 LABEL_R = 0.415    # label distance from centre, as a fraction of the box
+SEAL_LABEL_R = 0.3033  # seal: labels sit in the band between the rings (r = 182 of 300)
 
 
 def _pt(angle_deg, r):
@@ -74,19 +75,51 @@ def svg(current=None):
     return "".join(parts)
 
 
+def seal_svg():
+    """The official-seal wheel: serrated edge, double rings, a band holding the six
+    companies (one invisible segment each, lit when selected), gold diamonds between."""
+    p = ['<svg class="ros-svg seal-svg" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false">']
+    teeth = []
+    for k in range(96):
+        x, y = _pt(-90 + 3.75 * k, 262 if k % 2 == 0 else 249)
+        teeth.append(f"{_f(x)},{_f(y)}")
+    p.append(f'<polygon class="seal-edge" points="{" ".join(teeth)}"/>')
+    p.append('<circle class="seal-ring seal-ring-strong" r="234" pathLength="1"/>')
+    p.append('<circle class="seal-ring" r="225" pathLength="1"/>')
+    for i in range(6):
+        a0, a1 = -120 + 60 * i, -60 + 60 * i
+        o0, o1, i0, i1 = _pt(a0, 222), _pt(a1, 222), _pt(a1, 142), _pt(a0, 142)
+        p.append(
+            f'<path class="ros-petal seal-slot" data-petal="{i}" d="M{_f(o0[0])},{_f(o0[1])} '
+            f'A222,222 0 0 1 {_f(o1[0])},{_f(o1[1])} L{_f(i0[0])},{_f(i0[1])} '
+            f'A142,142 0 0 0 {_f(i1[0])},{_f(i1[1])}Z"/>'
+        )
+    for i in range(6):
+        x, y = _pt(-60 + 60 * i, 182)
+        p.append(f'<rect class="seal-diamond" data-d="{i}" x="{_f(x - 4.5)}" y="{_f(y - 4.5)}" width="9" height="9" '
+                 f'transform="rotate(45 {_f(x)} {_f(y)})"/>')
+    p.append('<circle class="seal-ring seal-ring-strong" r="140" pathLength="1"/>')
+    p.append('<circle class="seal-ring" r="131" pathLength="1"/>')
+    p.append('<circle class="ros-core" r="68"/>')
+    p.append("</svg>")
+    return "".join(p)
+
+
 def rosette(prefix="", current=None, variant="hero"):
     """variant: 'hero' (with caption and intro), 'map' (caption without intro) or 'mini'."""
     cls = f"ros ros-{variant}"
     wheel = " data-wheel" if variant == "map" else ""
+    if variant == "map":
+        cls += " is-seal"
     out = [f'<div class="{cls}" data-rosette{wheel}>']
     out.append('<div class="ros-figure">')
-    out.append(svg(current))
+    out.append(seal_svg() if variant == "map" else svg(current))
     out.append(
         f'<a class="ros-centre" href="{prefix}index.html" aria-label="INVESTCO GROUP">'
         f'<img src="{prefix}assets/img/800_6af4327e5bd0c.jpg" alt="" width="96" height="96"/></a>'
     )
     for i, (slug, name, href, key) in enumerate(COMPANIES):
-        x, y = _pt(-90 + 60 * i, LABEL_R * 100)
+        x, y = _pt(-90 + 60 * i, (SEAL_LABEL_R if variant == "map" else LABEL_R) * 100)
         attrs = f'class="ros-label{" is-current" if current == slug else ""}"'
         if current == slug:
             attrs += ' aria-current="page"'
