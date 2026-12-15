@@ -1,5 +1,5 @@
 /*
- * INVESTCO GROUP site assistant (chat bot).
+ * INVESTCO GROUP site assistant "Saif" (chat bot).
  *
  * Two modes:
  *  - AI mode: when CHAT_ENDPOINT is set, questions go to a small Cloudflare
@@ -24,57 +24,66 @@
     /* ---------------------------------------------------------------- text */
     var UI = {
         ar: {
-            open: "افتح المساعد",
-            close: "إغلاق المساعد",
-            title: "مساعد INVESTCO",
-            sub: "اسألني عن شركاتنا وخدماتنا",
-            placeholder: "اكتب سؤالك هنا…",
+            open: "احكي مع سيف",
+            close: "سكّر المحادثة",
+            title: "سيف",
+            sub: "مساعد INVESTCO GROUP",
+            placeholder: "اكتب سؤالك هون…",
             send: "إرسال",
-            note: "مساعد آلي وقد يخطئ أحيانًا. للتأكيد تواصل مع فريقنا.",
-            teaser: "مرحبًا! كيف نقدر نساعدك؟",
+            note: "سيف مساعد آلي وممكن يغلط أحيانًا. للتأكيد احكي مع فريقنا.",
+            teaser: "هلا والله! أنا سيف، كيف بقدر أساعدك؟",
             welcome:
-                "أهلًا وسهلًا بك في INVESTCO GROUP. أنا المساعد الآلي للمجموعة، أجيبك عن شركاتنا الست وخدماتها، وأوصل طلبك لفريقنا. بماذا أساعدك؟",
-            lead: "تواصل مع فريقنا",
-            leadIntro: "اترك بياناتك وسيتواصل معك فريقنا في أقرب وقت.",
+                "أهلًا وسهلًا فيك بمجموعتنا! أنا سيف، المساعد الآلي لـ INVESTCO GROUP. اسألني عن أي شركة من شركاتنا الست، أو احكيلي شو مجال شغلك وبوجهك للمكان الصح.",
+            lead: "احكي مع فريقنا",
+            leadIntro: "أكيد! عبّيلي اسمك ورقمك وبحوّلك على القسم المختص. وإذا بتفضّل الإيميل، اكتبه كمان.",
             name: "الاسم",
-            contact: "رقم الهاتف أو البريد الإلكتروني",
-            msg: "كيف يمكننا مساعدتك؟ (اختياري)",
-            submit: "أرسل",
-            sending: "جارٍ الإرسال…",
-            sent: "شكرًا لك! وصلت رسالتك إلى فريقنا وسنتواصل معك قريبًا.",
-            failed: "تعذّر الإرسال الآن. يمكنك مراسلتنا على info@investco-group.com أو الاتصال على ‎+962 79 534 0107.",
-            invalid: "يرجى كتابة الاسم ورقم هاتف أو بريد إلكتروني صحيح.",
-            more: "اعرف المزيد",
-            typing: "المساعد يكتب",
+            phone: "رقم التلفون",
+            email: "الإيميل (اختياري)",
+            msg: "شو بتحتاج؟ (اختياري)",
+            wa: "كمّل على واتساب",
+            byEmail: "ابعت على الإيميل",
+            sending: "لحظة…",
+            sentWa: "تمام! فتحتلك واتساب ورسالتك جاهزة، بس اكبس إرسال. وفريقنا بيرد عليك خلال 24 ساعة كحد أقصى.",
+            sent: "وصلت رسالتك لفريقنا، وبيتواصلوا معك خلال 24 ساعة كحد أقصى.",
+            failed: "ما زبط الإرسال هلأ. راسلنا على info@investco-group.com أو احكي معنا على ‎+962 79 534 0107.",
+            invalid: "اكتبلي اسمك ورقم تلفون صحيح لو سمحت.",
+            invalidEmail: "اكتبلي إيميل صحيح عشان نبعتلك عليه.",
+            closing: "إحنا بدنا نكون سطر في قصة نجاحك.",
+            more: "اعرف أكثر",
+            typing: "سيف بيكتب",
             companies: "شركاتنا",
         },
         en: {
-            open: "Open the assistant",
-            close: "Close the assistant",
-            title: "INVESTCO Assistant",
-            sub: "Ask me about our companies and services",
+            open: "Chat with Saif",
+            close: "Close the chat",
+            title: "Saif",
+            sub: "INVESTCO GROUP assistant",
             placeholder: "Type your question…",
             send: "Send",
-            note: "An automated assistant that can make mistakes. Please confirm with our team.",
-            teaser: "Hello! How can we help?",
+            note: "Saif is an automated assistant and can make mistakes. Please confirm with our team.",
+            teaser: "Hi! I'm Saif. How can I help?",
             welcome:
-                "Welcome to INVESTCO GROUP. I'm the group's automated assistant: I can tell you about our six companies and their services, and pass your request to our team. How can I help?",
+                "Welcome to INVESTCO GROUP! I'm Saif, the group's automated assistant. Ask me about any of our six companies, or tell me what your business does and I'll point you to the right place.",
             lead: "Talk to our team",
-            leadIntro: "Leave your details and our team will get back to you soon.",
+            leadIntro: "Sure! Leave your name and number and I'll pass you to the right team. If you prefer email, add it too.",
             name: "Name",
-            contact: "Phone number or email",
-            msg: "How can we help? (optional)",
-            submit: "Send",
-            sending: "Sending…",
-            sent: "Thank you! Your message has reached our team and we'll be in touch soon.",
+            phone: "Phone number",
+            email: "Email (optional)",
+            msg: "What do you need? (optional)",
+            wa: "Continue on WhatsApp",
+            byEmail: "Send by email",
+            sending: "One moment…",
+            sentWa: "Done! WhatsApp is open with your message ready, just press send. Our team replies within 24 hours at most.",
+            sent: "Your message reached our team, and they'll contact you within 24 hours at most.",
             failed: "We couldn't send it right now. Please email info@investco-group.com or call +962 79 534 0107.",
-            invalid: "Please enter your name and a valid phone number or email.",
+            invalid: "Please enter your name and a valid phone number.",
+            invalidEmail: "Please enter a valid email so we can reply to it.",
+            closing: "We want to be a line in your success story.",
             more: "Learn more",
-            typing: "The assistant is typing",
+            typing: "Saif is typing",
             companies: "Our companies",
         },
     };
-
     /* ------------------------------------------------------ knowledge base */
     var CO = {
         cert: { name: "INVESTCO Cert", href: "/sector-certification.html", keys: ["cert", "شهاد", "ايزو", "iso", "اعتماد", "جوده", "quality", "certif", "تدقيق", "audit", "مطابق"] },
@@ -87,49 +96,48 @@
 
     var OVERVIEW = {
         cert: {
-            ar: "INVESTCO Cert متخصصة في الشهادات والجودة: حلول الاعتماد وإدارة الجودة وضمان المطابقة للمعايير المحلية والدولية، مثل ISO 9001 وISO 14001 وISO 45001 وISO/IEC 27001 وISO 22000 وHACCP وHALAL وغيرها. نرافقك من التقييم الأولي حتى إصدار الشهادة.",
-            en: "INVESTCO Cert specialises in certification and quality: accreditation, quality management and conformity with local and international standards such as ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 22000, HACCP, HALAL and more. We support you from the first assessment to issuing the certificate.",
+            ar: "INVESTCO Cert شركتنا المختصة بالشهادات والجودة. بنرافقك من تقييم الجاهزية لحتى إصدار الشهادة، بشهادات مثل ISO 9001 وISO 14001 وISO 45001 وISO/IEC 27001 وISO 22000 وHACCP والحلال وغيرها. اعتمادنا أمريكي من هيئة UAF ومعترف فيه دوليًا من IAF، وبيميّزنا سرعة إصدار الشهادة والمرونة مع العميل.",
+            en: "INVESTCO Cert is our certification and quality company. We take you from the readiness assessment to the certificate, for standards such as ISO 9001, ISO 14001, ISO 45001, ISO/IEC 27001, ISO 22000, HACCP, HALAL and more. Our accreditation is American, from UAF, and internationally recognised by IAF; we're known for fast issuing and flexibility.",
         },
         tech: {
-            ar: "INVESTCO Tech تقدم خدمات تقنية وحلولًا رقمية: تطوير البرمجيات والمواقع، والحلول السحابية، والأمن السيبراني، ودعم التحوّل الرقمي للمنشآت، مع دعم فني مستمر بعد التسليم.",
-            en: "INVESTCO Tech offers technology services and digital solutions: software and web development, cloud solutions, cybersecurity and support for digital transformation, with ongoing technical support after delivery.",
+            ar: "INVESTCO Tech بتشتغل بالحلول التقنية: تطوير برمجيات ومواقع وتطبيقات على مقاس شغلك، وحلول سحابية، وأمن سيبراني، وأتمتة العمليات وربط الأنظمة. ومعك دعم فني وصيانة مستمرة بعد التسليم.",
+            en: "INVESTCO Tech builds technology solutions: software, websites and apps tailored to your business, cloud solutions, cybersecurity, and process automation and system integration, with ongoing support and maintenance after delivery.",
         },
         mark: {
-            ar: "INVESTCO Mark تبني استراتيجيات تسويق متكاملة: هوية العلامة التجارية، وإدارة المحتوى والحملات الرقمية على وسائل التواصل، وبحوث السوق والإنتاج الإعلامي الاحترافي.",
-            en: "INVESTCO Mark builds integrated marketing strategies: brand identity, content and digital campaigns on social media, market research and professional media production.",
+            ar: "INVESTCO Mark شركتنا للتسويق: بنبنيلك استراتيجية مبنية على دراسة السوق والجمهور، وهوية علامة تجارية، وبنديرلك المحتوى والحملات على السوشال ميديا، وكمان بحوث سوق وإنتاج إعلامي احترافي.",
+            en: "INVESTCO Mark is our marketing company: strategy built on market and audience research, brand identity, content and social media campaigns, plus market research and professional media production.",
         },
         safe: {
-            ar: "INVESTCO Safe تقدم خدمات التأهيل في مجال الصحة والسلامة المهنية: تدريب العاملين، وتأهيل المنشآت لأنظمة السلامة، وتقييم المخاطر، والإسعافات الأولية والاستجابة للطوارئ، والتهيئة لتطبيق ISO 45001.",
-            en: "INVESTCO Safe provides occupational health and safety qualification: staff training, preparing facilities for safety systems, risk assessment, first aid and emergency response, and preparing for ISO 45001.",
+            ar: "INVESTCO Safe بتأهّل المنشآت والعاملين بالصحة والسلامة المهنية: تدريب عملي داخل المنشأة، وتجهيز لتطبيق ISO 45001 والاشتراطات القانونية، وتقييم مخاطر بيئة العمل، وإسعافات أولية وخطط طوارئ وإخلاء، مع مدربين معتمدين.",
+            en: "INVESTCO Safe qualifies facilities and staff in occupational health and safety: hands-on training on site, preparation for ISO 45001 and legal requirements, workplace risk assessment, and first aid, emergency and evacuation planning, with certified trainers.",
         },
         fnb: {
-            ar: "INVESTCO F&B تعمل في قطاع الأغذية والمشروبات: استشارات وتأسيس المشاريع الناشئة، وتصميم وتطبيق نموذج الامتياز التجاري، وإعداد أدلة التشغيل، وهندسة القوائم وتطوير المنتجات.",
-            en: "INVESTCO F&B works in food and beverage: startup consulting and launching, franchise model design, operations manuals, and menu engineering and product development.",
+            ar: "INVESTCO F&B بتشتغل بالأغذية والمشروبات: بنرافقك من فكرة المشروع لحتى الافتتاح (دراسة جدوى وخطة عمل)، وبنصمّم نموذج الفرانشايز، وبنجهّز أدلة التشغيل عشان الجودة تضل ثابتة بكل الفروع، وكمان هندسة المنيو وتطوير الأصناف.",
+            en: "INVESTCO F&B works in food and beverage: from concept to opening (feasibility study and business plan), franchise model design, operations manuals that keep quality consistent across branches, and menu engineering and product development.",
         },
         trade: {
-            ar: "INVESTCO Trade تعمل في التجارة العامة، وتوزيع المنتجات، والاستيراد والتصدير، وإدارة سلاسل التوريد، وتوفّر المنتجات حسب المواصفات والكميات المطلوبة.",
-            en: "INVESTCO Trade works in general trading, product distribution, import and export and supply chain management, supplying products to the specifications and quantities you need.",
+            ar: "INVESTCO Trade بتشتغل بالتجارة العامة والتوريد، وتوزيع المنتجات، والاستيراد والتصدير والامتثال الجمركي، وإدارة سلاسل التوريد. وبنوفّرلك المنتجات حسب المواصفات والكميات اللي بتحتاجها.",
+            en: "INVESTCO Trade works in general trading and supply, product distribution, import, export and customs compliance, and supply chain management, supplying products to the specifications and quantities you need.",
         },
     };
 
     // Questions from the site FAQ, by company.
     var FAQ = [
-        { co: "cert", q: { ar: "كيف أحصل على شهادة ISO؟", en: "How do I get ISO certified?" }, keys: ["كيف", "احصل", "خطوات", "مراحل", "how", "get", "steps", "process"], ar: "نرافقك من التقييم الأولي وحتى إصدار الشهادة: نقيّم جاهزية منشأتك، ثم تدقيق المرحلة الأولى والثانية، وبعدها المراجعة الفنية وقرار المنح وإصدار الشهادة.", en: "We support you from the initial assessment to certification: a readiness assessment, then the Stage 1 and Stage 2 audits, followed by the technical review, the certification decision and issuing the certificate." },
-        { co: "cert", q: { ar: "كم تستغرق رحلة الاعتماد؟", en: "How long does it take?" }, keys: ["مده", "وقت", "تستغرق", "تاخذ", "بتاخد", "قديش بدها", "long", "duration", "weeks", "months"], ar: "تختلف المدة حسب حجم المنشأة ومدى جاهزيتها، وتتراوح عادةً بين عدة أسابيع وعدة أشهر من بدء التدقيق حتى إصدار الشهادة.", en: "It depends on the size and readiness of your organisation, usually between several weeks and several months from the start of the audit to the certificate." },
-        { co: "cert", q: { ar: "هل الشهادات معترف بها دوليًا؟", en: "Are the certificates recognised internationally?" }, keys: ["معترف", "دولي", "iaf", "mla", "recogn", "international", "accredit"], ar: "نعم، تصدر الشهادات من جهة معتمدة دوليًا ومعترف بها من المنتدى الدولي للاعتماد (IAF) عبر اتفاقية الاعتراف المتبادل (MLA).", en: "Yes. Certificates are issued by an internationally accredited body recognised by the International Accreditation Forum (IAF) through the Multilateral Recognition Arrangement (MLA)." },
-        { co: "tech", q: { ar: "هل تطورون حلولًا مخصّصة؟", en: "Do you build custom solutions?" }, keys: ["مخصص", "خاص", "حسب", "custom", "tailor", "bespoke"], ar: "نعم، نصمم ونطوّر الحلول بناءً على احتياجات عملك وأهدافه التشغيلية بدلًا من قوالب جاهزة.", en: "Yes. We design and build solutions around your business needs and operational goals rather than off-the-shelf templates." },
-        { co: "tech", q: { ar: "هل يوجد دعم فني بعد التسليم؟", en: "Is there support after delivery?" }, keys: ["دعم", "صيانه", "بعد التسليم", "support", "maintenance", "after"], ar: "نعم، نوفّر متابعة وصيانة ودعمًا فنيًا مستمرًا لضمان استقرار أنظمتك وتطويرها عند الحاجة.", en: "Yes. We provide ongoing monitoring, maintenance and technical support to keep your systems stable and develop them as needed." },
-        { co: "mark", q: { ar: "هل تديرون حملات السوشال ميديا؟", en: "Do you manage social media?" }, keys: ["سوشال", "سوشيال", "تواصل الاجتماعي", "حملات", "انستغرام", "فيسبوك", "social", "instagram", "facebook", "campaign"], ar: "نعم، نتولى إدارة المحتوى والحملات الرقمية ونحلّل نتائجها بشكل دوري لتحسين الأداء.", en: "Yes. We handle content and digital campaigns and analyse their results regularly to improve performance." },
-        { co: "mark", q: { ar: "هل تقدمون بحوث السوق؟", en: "Do you do market research?" }, keys: ["بحوث", "بحث", "دراسه السوق", "research", "survey"], ar: "نعم، نجري بحوث السوق والإنتاج الإعلامي الاحترافي لدعم قراراتك التسويقية.", en: "Yes. We carry out market research and professional media production to support your marketing decisions." },
-        { co: "mark", q: { ar: "كيف تبنون العلامة التجارية؟", en: "How do you build a brand?" }, keys: ["علامه", "هويه", "براند", "brand", "identity"], ar: "نضع استراتيجية تسويقية مدروسة، ونبني هوية العلامة، وندير الحملات الرقمية لتعزيز حضورك في السوق.", en: "We set a well-studied marketing strategy, build your brand identity and run digital campaigns to strengthen your market presence." },
-        { co: "trade", q: { ar: "هل توفرون منتجات بمواصفات محددة؟", en: "Can you supply to specification?" }, keys: ["مواصفات", "كميات", "محدد", "spec", "quantit", "requirement"], ar: "نعم، نوفّر منتجات وخدمات حسب المواصفات والكميات المطلوبة وبمعايير موثوقة.", en: "Yes. We supply products and services to the specifications and quantities you require, to trusted standards." },
-        { co: "trade", q: { ar: "كيف تضمنون سرعة التسليم؟", en: "How fast is delivery?" }, keys: ["تسليم", "توصيل", "سرعه", "مواعيد", "delivery", "fast", "deliver"], ar: "عبر شبكة توزيع فعّالة وإدارة دقيقة للمخزون تضمن الالتزام بمواعيد التسليم.", en: "Through an effective distribution network and precise inventory management that keep deliveries on schedule." },
-        { co: "safe", q: { ar: "هل تساعدون في تطبيق ISO 45001؟", en: "Do you help with ISO 45001?" }, keys: ["45001"], ar: "نعم، نهيّئ منشأتك لتطبيق نظام إدارة الصحة والسلامة المهنية ISO 45001 والمطابقة للاشتراطات القانونية.", en: "Yes. We prepare your organisation to apply the ISO 45001 occupational health and safety management system and meet legal requirements." },
-        { co: "safe", q: { ar: "هل التدريب عملي داخل المنشأة؟", en: "Is training on site?" }, keys: ["تدريب", "دورات", "دوره", "عملي", "داخل", "training", "course", "on site", "practical"], ar: "نعم، نوفّر تدريبًا تطبيقيًا داخل المنشأة مرتبطًا بواقع بيئة العمل، إضافة إلى برامج تدريب عامة.", en: "Yes. We deliver hands-on training on site, connected to the real work environment, alongside general training programmes." },
-        { co: "fnb", q: { ar: "هل تساعدون في إطلاق مطعم جديد؟", en: "Can you help launch a restaurant?" }, keys: ["اطلاق", "افتتاح", "افتح", "جديد", "دراسه جدوى", "launch", "open", "new", "feasib"], ar: "نعم، ندعمك من الفكرة حتى الافتتاح عبر دراسة الجدوى وخطة العمل والإرشاد التشغيلي.", en: "Yes. We support you from concept to opening through feasibility studies, business planning and operational guidance." },
-        { co: "fnb", q: { ar: "كيف تضمنون ثبات الجودة بين الفروع؟", en: "Consistent quality across branches?" }, keys: ["فروع", "فرع", "ثبات", "branch", "consisten"], ar: "عبر إعداد أدلة تشغيل وإجراءات موحّدة ومعايير واضحة تضمن ثبات الجودة والخدمة في كل فرع.", en: "By developing operations manuals and standard procedures with clear standards that keep quality and service consistent in every branch." },
+        { co: "cert", q: { ar: "كيف بطلع شهادة ISO؟", en: "How do I get ISO certified?" }, keys: ["كيف", "احصل", "اطلع", "بطلع", "خطوات", "مراحل", "how", "get", "steps", "process"], ar: "بنمشي معك خطوة خطوة: أول إشي بنقيّم جاهزية منشأتك، بعدين تدقيق المرحلة الأولى والثانية، وبعدها المراجعة الفنية وقرار المنح وإصدار الشهادة. وخلال دورة الشهادة في تدقيقات متابعة دورية.", en: "We go step by step: a readiness assessment, then the Stage 1 and Stage 2 audits, then the technical review, the certification decision and issuing the certificate, with periodic surveillance audits during the certificate cycle." },
+        { co: "cert", q: { ar: "قديش بتاخد الشهادة وقت؟", en: "How long does it take?" }, keys: ["مده", "وقت", "تستغرق", "تاخذ", "بتاخد", "قديش", "long", "duration", "weeks", "months"], ar: "المدة بتختلف حسب حجم منشأتك وقديش جاهزة. وسرعة الإصدار من أكثر الإشي اللي بيميّزنا. فريقنا بيحدّدلك المدة بالزبط بعد ما يعرف وضعك.", en: "It depends on the size and readiness of your organisation, and fast issuing is one of the things we're known for. Our team will give you an exact timeline once they know your situation.", lead: true },
+        { co: "cert", q: { ar: "مين الاعتماد تبعكم؟", en: "Who accredits you?" }, keys: ["معترف", "دولي", "iaf", "mla", "uaf", "recogn", "international", "accredit", "اعتمادكم", "الاعتماد", "معتمد"], ar: "اعتمادنا أمريكي من هيئة الاعتماد UAF، وشهاداتنا معترف فيها دوليًا من المنتدى الدولي للاعتماد IAF، ومشمولة باتفاقية الاعتراف المتبادل MLA، وصادرة وفق معايير الآيزو الدولية.", en: "Our accreditation is American, from the UAF accreditation body. Our certificates are internationally recognised by the International Accreditation Forum (IAF), covered by the MLA, and issued to international ISO standards." },
+        { co: "tech", q: { ar: "بتعملوا حلول على مقاس شغلي؟", en: "Do you build custom solutions?" }, keys: ["مخصص", "خاص", "حسب", "مقاس", "custom", "tailor", "bespoke"], ar: "أكيد، بنصمّم ونطوّر الحل حسب احتياج شغلك وأهدافه، مش قوالب جاهزة. وبنخلّيه قابل يكبر مع شغلك.", en: "Yes. We design and build around your needs and goals, not off-the-shelf templates, and make it ready to grow with your business." },
+        { co: "tech", q: { ar: "في دعم فني بعد التسليم؟", en: "Is there support after delivery?" }, keys: ["دعم", "صيانه", "بعد التسليم", "support", "maintenance", "after"], ar: "آه، بنضل معك بعد التسليم بمتابعة وصيانة ودعم فني مستمر، وفريقنا الفني موجود 24 ساعة.", en: "Yes. We stay with you after delivery with monitoring, maintenance and ongoing support, and our technical team is available 24 hours." },
+        { co: "mark", q: { ar: "بتديروا السوشال ميديا؟", en: "Do you manage social media?" }, keys: ["سوشال", "سوشيال", "تواصل الاجتماعي", "حملات", "انستغرام", "فيسبوك", "social", "instagram", "facebook", "campaign"], ar: "آه، بنديرلك المحتوى والحملات على السوشال ميديا، وبنحلّل النتائج بشكل دوري عشان نحسّن الأداء.", en: "Yes. We handle your content and social media campaigns and analyse the results regularly to improve performance." },
+        { co: "mark", q: { ar: "بتعملوا بحوث سوق؟", en: "Do you do market research?" }, keys: ["بحوث", "بحث", "دراسه السوق", "research", "survey"], ar: "آه، بنعمل بحوث سوق وإنتاج إعلامي احترافي عشان قراراتك التسويقية تكون مبنية على معلومات.", en: "Yes. We carry out market research and professional media production so your marketing decisions are based on real information." },
+        { co: "mark", q: { ar: "كيف بتبنوا العلامة التجارية؟", en: "How do you build a brand?" }, keys: ["علامه", "هويه", "براند", "brand", "identity"], ar: "بنحطلك استراتيجية تسويق مدروسة، وبنبني هوية العلامة، وبنديرلك الحملات الرقمية عشان حضورك بالسوق يقوى.", en: "We set a well-studied marketing strategy, build your brand identity and run digital campaigns to strengthen your presence in the market." },
+        { co: "trade", q: { ar: "بتوفروا منتجات بمواصفات محددة؟", en: "Can you supply to specification?" }, keys: ["مواصفات", "كميات", "محدد", "spec", "quantit", "requirement"], ar: "آه، بنوفّرلك المنتجات حسب المواصفات والكميات اللي بدك إياها، ومن موردين وشركاء موثوقين.", en: "Yes. We supply products to the specifications and quantities you need, from trusted suppliers and partners." },
+        { co: "trade", q: { ar: "قديش التسليم سريع؟", en: "How fast is delivery?" }, keys: ["تسليم", "توصيل", "سرعه", "مواعيد", "delivery", "fast", "deliver"], ar: "عنا شبكة توزيع وإدارة دقيقة للمخزون بتضمن الالتزام بمواعيد التسليم. والمدة بالزبط بتعتمد على طلبك، وفريقنا بيحدّدها معك.", en: "Our distribution network and careful inventory management keep deliveries on schedule. The exact timing depends on your order, and our team will confirm it with you." },
+        { co: "safe", q: { ar: "بتساعدوا بتطبيق ISO 45001؟", en: "Do you help with ISO 45001?" }, keys: ["45001"], ar: "أكيد، بنجهّز منشأتك لتطبيق نظام الصحة والسلامة المهنية ISO 45001 والمطابقة للاشتراطات القانونية.", en: "Yes. We prepare your facility to apply the ISO 45001 occupational health and safety system and meet legal requirements." },
+        { co: "safe", q: { ar: "التدريب عملي داخل المنشأة؟", en: "Is training on site?" }, keys: ["تدريب", "دورات", "دوره", "عملي", "داخل", "training", "course", "on site", "practical"], ar: "آه، التدريب عملي جوا منشأتك ومربوط بواقع شغلكم، مع مدربين معتمدين، وفي كمان برامج تدريب عامة.", en: "Yes. Training is hands-on at your site and tied to your real work environment, with certified trainers, alongside general programmes." },
+        { co: "fnb", q: { ar: "بتساعدوني أفتح مطعم؟", en: "Can you help me open a restaurant?" }, keys: ["اطلاق", "افتتاح", "افتح", "جديد", "دراسه جدوى", "launch", "open", "new", "feasib"], ar: "أكيد، بنكون معك من الفكرة لحتى الافتتاح: دراسة الجدوى وخطة العمل والإرشاد التشغيلي. وإذا بدك، شركاتنا الثانية بتساعدك بالتسويق وتدريب السلامة وشهادات سلامة الغذاء والحلال.", en: "Of course. We're with you from concept to opening: feasibility study, business plan and operational guidance. Our other companies can also help with marketing, safety training and food safety or HALAL certification." },
+        { co: "fnb", q: { ar: "كيف بتضل الجودة ثابتة بين الفروع؟", en: "Consistent quality across branches?" }, keys: ["فروع", "فرع", "ثبات", "branch", "consisten"], ar: "بنجهّزلك أدلة تشغيل وإجراءات موحّدة ومعايير واضحة، عشان الجودة والخدمة تضل نفسها بكل فرع.", en: "We prepare operations manuals, standard procedures and clear standards so quality and service stay the same in every branch." },
     ];
-
     // Certificates with their own page under /sector-certification/.
     var STANDARDS = [
         ["iso-9001-quality-management", "ISO 9001", ["9001"]],
@@ -164,16 +172,24 @@
         ["us-fda-registration-for-food-and-drugs", "US FDA Registration", ["fda", "اف دي ايه", "الغذاء والدواء الامريكي"]],
     ];
 
+    var CONTACT_AR = "واتساب وتلفون ‎+962 79 534 0107، أو إيميل info@investco-group.com";
+    var CONTACT_EN = "WhatsApp or phone +962 79 534 0107, or email info@investco-group.com";
     var GENERAL = [
-        { id: "greet", keys: ["مرحب", "اهلا", "هلا", "السلام", "مسا", "صباح", "hello", "hi", "hey", "good morning", "good evening"], ar: "أهلًا وسهلًا! اسألني عن أيّ من شركاتنا الست، أو اختر من الاقتراحات بالأسفل.", en: "Hello! Ask me about any of our six companies, or pick one of the suggestions below.", chips: "companies" },
-        { id: "thanks", keys: ["شكرا", "مشكور", "يعطيك العافيه", "thank", "thanks"], ar: "العفو، يسعدنا خدمتك. هل تحتاج شيئًا آخر؟", en: "You're welcome. Is there anything else I can help with?" },
-        { id: "about", keys: ["مين انتم", "من انتم", "عن المجموعه", "المجموعه", "انفستكو", "investco", "شركاتكم", "شو بتعملوا", "ماذا تعملون", "who are", "about", "what do you do", "group", "companies"], ar: "تضم INVESTCO GROUP ست شركات متخصصة تحت مظلة واحدة في عمّان: INVESTCO Cert للشهادات والجودة، وINVESTCO Tech للتكنولوجيا، وINVESTCO Mark للتسويق، وINVESTCO Safe للصحة والسلامة المهنية، وINVESTCO F&B للأغذية والمشروبات، وINVESTCO Trade للتجارة. لكل شركة تخصصها واستقلاليتها، ويجمعها التزام واحد بالجودة والاحترافية.", en: "INVESTCO GROUP brings six specialised companies together in Amman: INVESTCO Cert (certification and quality), INVESTCO Tech (technology), INVESTCO Mark (marketing), INVESTCO Safe (occupational health and safety), INVESTCO F&B (food and beverage) and INVESTCO Trade (trade). Each company keeps its own specialism, under one commitment to quality and professionalism.", chips: "companies" },
-        { id: "contact", keys: ["تواصل", "اتصل", "اتصال", "رقم", "هاتف", "تلفون", "موبايل", "ايميل", "بريد", "واتس", "contact", "phone", "call", "email", "whatsapp", "number", "reach"], ar: "يمكنك التواصل معنا عبر البريد info@investco-group.com، أو الهاتف وواتساب ‎+962 79 534 0107. ويمكنك أيضًا ترك بياناتك هنا وسيتواصل معك فريقنا.", en: "You can reach us at info@investco-group.com, or by phone and WhatsApp on +962 79 534 0107. You can also leave your details here and our team will contact you.", lead: true },
-        { id: "where", keys: ["وين", "اين", "موقعكم", "عنوان", "مقر", "مكتب", "عمان", "where", "location", "address", "office", "located"], ar: "مقر المجموعة في عمّان، المملكة الأردنية الهاشمية. لترتيب زيارة أو اجتماع، اترك بياناتك وسيتواصل معك فريقنا.", en: "The group is based in Amman, Jordan. To arrange a visit or meeting, leave your details and our team will contact you.", lead: true },
-        { id: "price", keys: ["سعر", "اسعار", "تكلف", "كلفه", "بكلف", "بتكلف", "كم بدفع", "عرض سعر", "price", "cost", "quote", "how much", "fee", "pricing"], ar: "تختلف التكلفة حسب طبيعة المشروع وحجمه، لذلك يجهّز فريقنا عرضًا مخصصًا لك. اترك بياناتك وسنتواصل معك.", en: "Costs depend on the nature and size of the project, so our team prepares a tailored quote. Leave your details and we'll get in touch.", lead: true },
-        { id: "join", keys: ["انضم", "انضمام", "شراكه", "شريك", "تعاون", "استثمار", "join", "partner", "invest", "collaborat"], ar: "يسعدنا ذلك! سواء كنت مهتمًا بالتعاون مع إحدى شركاتنا أو بالانضمام إلى المجموعة، اترك بياناتك وسيتواصل معك فريقنا.", en: "We'd be glad to hear from you. Whether you're interested in working with one of our companies or joining the group, leave your details and our team will contact you.", lead: true },
-        { id: "jobs", keys: ["وظيف", "توظيف", "شاغر", "سيره ذاتيه", "cv", "career", "job", "hiring", "vacanc"], ar: "ليست لديّ معلومات عن الوظائف الشاغرة. يمكنك مراسلتنا على info@investco-group.com.", en: "I don't have information about vacancies. You can write to us at info@investco-group.com." },
-        { id: "human", keys: ["موظف", "شخص", "انسان", "بدي احكي", "اكلم", "human", "person", "agent", "someone", "representative"], ar: "أكيد. اترك بياناتك هنا وسيتواصل معك أحد أعضاء فريقنا، أو راسلنا مباشرة على واتساب ‎+962 79 534 0107.", en: "Of course. Leave your details here and a member of our team will contact you, or message us on WhatsApp at +962 79 534 0107.", lead: true },
+        { id: "greet", keys: ["مرحب", "اهلا", "هلا", "السلام", "مسا", "صباح", "كيفك", "كيف الحال", "hello", "hi", "hey", "good morning", "good evening"], ar: "هلا والله، نوّرت! كيف أمورك؟ أنا سيف، اسألني عن أي شركة من شركاتنا الست، أو احكيلي شو مجال شغلك.", en: "Hi, and welcome! I'm Saif. Ask me about any of our six companies, or tell me what your business does.", chips: "companies" },
+        { id: "thanks", keys: ["شكرا", "مشكور", "يعطيك العافيه", "تسلم", "باي", "مع السلامه", "thank", "thanks", "bye"], ar: "العفو، بخدمتك دايمًا! وإذا احتجت أي إشي إحنا موجودين.", en: "You're welcome, any time! We're here whenever you need us.", closing: true },
+        { id: "accr", keys: ["مين الاعتماد", "الاعتماد تبعكم", "اعتمادكم", "جهه الاعتماد", "معتمدين من", "who accredit", "accreditation body", "accredited by"], ar: "اعتمادنا أمريكي من هيئة الاعتماد UAF، وشهاداتنا معترف فيها دوليًا من المنتدى الدولي للاعتماد IAF، ومشمولة باتفاقية الاعتراف المتبادل MLA، وصادرة وفق معايير الآيزو الدولية.", en: "Our accreditation is American, from the UAF accreditation body. Our certificates are internationally recognised by the IAF, covered by the MLA, and issued to international ISO standards.", link: "cert", weight: 3 },
+        { id: "clients", keys: ["مع مين اشتغلتو", "مين عملائكم", "عملاءكم", "عملائكم", "زبائنكم", "اشتغلتوا مع", "سابقه اعمال", "مشاريعكم", "clients", "customers", "worked with", "portfolio", "references"], ar: "اشتغلنا مع شركات من قطاعات صناعية وخدمية، وعنا خبرات كبيرة ومشاريع، وفريقنا بيقدر يخدمك بكل التفاصيل الثانية.", en: "We've worked with companies across industrial and service sectors, with strong experience and projects behind us, and our team can walk you through any other details.", lead: true, weight: 2 },
+        { id: "about", keys: ["مين انتو", "مين انتم", "من انتم", "عن المجموعه", "المجموعه", "انفستكو", "investco", "شركاتكم", "شو بتعملوا", "تفاصيل الشركه", "who are", "about", "what do you do", "group", "companies"], ar: "INVESTCO GROUP مجموعة مقرها عمّان، بتجمع ست شركات متخصصة: Cert للشهادات والجودة، وTech للتكنولوجيا، وMark للتسويق، وSafe للصحة والسلامة المهنية، وF&B للأغذية والمشروبات، وTrade للتجارة. تأسست المجموعة سنة 2026، وفريقها عنده خبرة لا تقل عن 4 سنين. أكثر إشي بيميّزنا الشفافية وخدمة العميل أولًا، ودايمًا حق العميل قبل حق الشركة. شو مجال شغلك عشان أوجهك للشركة المناسبة؟", en: "INVESTCO GROUP is based in Amman and brings together six specialised companies: Cert (certification and quality), Tech (technology), Mark (marketing), Safe (occupational health and safety), F&B (food and beverage) and Trade. The group was founded in 2026 and its team has at least 4 years of experience. What sets us apart is transparency and putting the client first, always protecting the client's interest before our own. What does your business do, so I can point you to the right company?", chips: "companies" },
+        { id: "why", keys: ["ليش اختاركم", "شو بميزكم", "شو بيميزكم", "ليش انتو", "why choose", "why you", "different"], ar: "أكثر إشي بيميّزنا الشفافية وخدمة العميل أولًا، ودايمًا حق العميل قبل حق الشركة. وبالشهادات تحديدًا بيميّزنا الاعتماد، وسرعة إصدار الشهادة، والمرونة مع العميل.", en: "What sets us apart is transparency and putting the client first, always protecting the client's interest before our own. In certification specifically: our accreditation, fast issuing and flexibility." },
+        { id: "markets", keys: ["دول", "بلاد", "العراق", "سوريا", "برا الاردن", "خارج الاردن", "countries", "iraq", "syria", "outside jordan"], ar: "بنشتغل حاليًا بالأردن والعراق وسوريا.", en: "We currently work in Jordan, Iraq and Syria." },
+        { id: "hours", keys: ["دوام", "ساعات", "اوقات", "مفتوحين", "فاتحين", "اي ساعه", "hours", "open", "working days"], ar: "دوامنا من السبت للخميس، من 9 الصبح لـ 6 المسا. والفريق الفني والدعم الفني موجودين 24 ساعة، فبنرد عليك خلال 24 ساعة حتى لو برا الدوام.", en: "We work Saturday to Thursday, 9 am to 6 pm. Our technical and support teams are available 24 hours, so we reply within 24 hours even outside working hours." },
+        { id: "contact", keys: ["تواصل", "اتصل", "اتصال", "رقم", "هاتف", "تلفون", "موبايل", "ايميل", "بريد", "واتس", "contact", "phone", "call", "email", "whatsapp", "number", "reach"], ar: "تقدر تحكي معنا على " + CONTACT_AR + ". أو عبّيلي اسمك ورقمك هون وبحوّلك على القسم المختص.", en: "You can reach us on " + CONTACT_EN + ". Or leave your name and number here and I'll pass you to the right team.", lead: true },
+        { id: "where", keys: ["وين", "اين", "موقعكم", "عنوان", "مقر", "مكتب", "عمان", "where", "location", "address", "office", "located"], ar: "مقرنا بعمّان، منطقة الدوار السابع. إذا حابب تزورنا أو ترتب اجتماع، عبّيلي اسمك ورقمك وفريقنا بيرتب معك.", en: "We're in Amman, in the 7th Circle area. To arrange a visit or meeting, leave your name and number and our team will set it up with you.", lead: true },
+        { id: "price", keys: ["سعر", "اسعار", "تكلف", "كلفه", "بكلف", "بتكلف", "قديش بدفع", "كم بدفع", "عرض سعر", "مصاري", "price", "cost", "quote", "how much", "fee", "pricing"], ar: "السعر بيعتمد على طبيعة شغلك وحجمه، عشان هيك فريقنا بيعطيك عرض سعر خاص فيك. وفي كمان استشارة أولية مجانية على التلفون. عبّيلي اسمك ورقمك وبحوّلك عليهم.", en: "Pricing depends on the nature and size of your work, so our team prepares a quote just for you, and there's a free initial consultation by phone. Leave your name and number and I'll pass you to them.", lead: true, weight: 2 },
+        { id: "consult", keys: ["استشاره", "استشير", "consult", "advice"], ar: "أكيد، عنا استشارة أولية مجانية على التلفون مع فريقنا. عبّيلي اسمك ورقمك وبيتواصلوا معك.", en: "Sure, we offer a free initial consultation by phone with our team. Leave your name and number and they'll contact you.", lead: true },
+        { id: "join", keys: ["انضم", "انضمام", "شراكه", "شريك", "تعاون", "استثمار", "join", "partner", "invest", "collaborat"], ar: "يا هلا! سواء حابب تتعاون مع وحدة من شركاتنا أو تنضم للمجموعة، عبّيلي اسمك ورقمك وفريقنا بيحكي معك.", en: "Great to hear! Whether you'd like to work with one of our companies or join the group, leave your name and number and our team will talk with you.", lead: true },
+        { id: "jobs", keys: ["وظيف", "توظيف", "شاغر", "سيره ذاتيه", "تدريب صيفي", "تدريب طلاب", "انترن", "cv", "career", "job", "hiring", "vacanc", "intern"], ar: "بحوّلك على القسم المعني بهالخصوص. تقدر تحكي معهم على ‎+962 79 534 0107، أو تبعت إيميل على info@investco-group.com.", en: "I'll point you to the right department for that. You can call +962 79 534 0107 or email info@investco-group.com.", weight: 2 },
+        { id: "human", keys: ["موظف", "شخص", "انسان", "بدي احكي", "اكلم", "بشري", "human", "person", "agent", "someone", "representative"], ar: "أكيد. أنا مساعد آلي، وفريقنا جاهز يحكي معك. عبّيلي اسمك ورقمك وبحوّلك عليهم.", en: "Of course. I'm an automated assistant, and our team is ready to talk with you. Leave your name and number and I'll pass you to them.", lead: true },
     ];
 
     /* -------------------------------------------------------------- helpers */
@@ -229,7 +245,7 @@
                 return {
                     text:
                         L === "ar"
-                            ? "نعم، نقدم خدمات شهادة " + std + " عبر INVESTCO Cert، ونرافقك من تقييم الجاهزية حتى إصدار الشهادة. تجد التفاصيل في صفحة الشهادة."
+                            ? "أكيد، بنقدّم شهادة " + std + " من خلال INVESTCO Cert، وبنمشي معك من تقييم الجاهزية لحتى إصدار الشهادة. التفاصيل موجودة بصفحة الشهادة."
                             : "Yes, INVESTCO Cert offers " + std + " certification and supports you from the readiness assessment to the certificate. See the certificate page for details.",
                     link: { href: "/sector-certification/" + STANDARDS[s][0] + ".html", label: std },
                     chips: "cert",
@@ -258,14 +274,14 @@
         GENERAL.forEach(function (g) {
             var h = hits(q, g.keys);
             if (g.id === "about" && named) return;
-            if (h) consider((g.id === "greet" || g.id === "thanks" ? 0.9 : 1.6) * h, { gen: g });
+            if (h) consider((g.id === "greet" || g.id === "thanks" ? 0.9 : 1.6) * h + (g.weight || 0), { gen: g });
         });
 
         if (!best) {
             return {
                 text:
                     L === "ar"
-                        ? "لست متأكدًا من الإجابة على هذا السؤال، ولا أريد أن أعطيك معلومة غير دقيقة. يمكنني تحويل سؤالك إلى فريقنا ليتواصل معك مباشرة."
+                        ? "هاد السؤال بدّه حدا من فريقنا يجاوبك عليه بالتفصيل، وما بدي أعطيك معلومة مش دقيقة. عبّيلي اسمك ورقمك وبحوّلك على القسم المختص."
                         : "I'm not sure about that one, and I'd rather not give you something inaccurate. I can pass your question to our team so they contact you directly.",
                 lead: true,
                 chips: "companies",
@@ -277,9 +293,16 @@
         }
         if (best.faq) {
             context = best.faq.co;
-            return { text: best.faq[L], link: { href: CO[best.faq.co].href, label: CO[best.faq.co].name }, chips: best.faq.co };
+            return { text: best.faq[L], link: { href: CO[best.faq.co].href, label: CO[best.faq.co].name }, chips: best.faq.co, lead: !!best.faq.lead };
         }
-        return { text: best.gen[L], lead: !!best.gen.lead, chips: best.gen.chips };
+        var g = best.gen;
+        return {
+            text: g[L],
+            lead: !!g.lead,
+            chips: g.chips,
+            closing: !!g.closing,
+            link: g.link ? { href: CO[g.link].href, label: CO[g.link].name } : null,
+        };
     }
 
     /* ------------------------------------------------------------- AI mode */
@@ -309,7 +332,7 @@
 
     /* ------------------------------------------------------------------ UI */
     var root, launcher, panel, log, input, form, teaser, chipsBox;
-    var opened = false, busy = false, started = false;
+    var opened = false, busy = false, started = false, asked = 0, offered = false;
 
     var ROSETTE =
         '<svg viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6">' +
@@ -513,6 +536,7 @@
             a.insertAdjacentHTML("beforeend", '<i class="fa-solid fa-arrow-left" aria-hidden="true"></i>');
             b.appendChild(a);
         }
+        if (res.closing) b.appendChild(el("p", "ichat-closing", t("closing")));
         if (instant) b.classList.add("is-instant");
         log.appendChild(b);
         setChips(res.chips || (res.lead ? "lead" : "companies"), res.lead);
@@ -594,7 +618,21 @@
             ? askAI(text).catch(function () { return answer(text); })
             : Promise.resolve(answer(text));
 
+        asked++;
         reply.then(function (res) {
+            // After several questions, offer the team once (the AI follows the same rule itself).
+            if (!CHAT_ENDPOINT && asked >= 5 && !offered && !res.lead && !preset) {
+                offered = true;
+                res = {
+                    text: res.text + "\n\n" + (lang() === "ar"
+                        ? "وإذا حابب تدخل بالتفاصيل أكثر، فريقنا بيقدر يفيدك أحسن مني. عبّيلي اسمك ورقمك وبحوّلك عليهم."
+                        : "If you'd like to go into more detail, our team can help you better than I can. Leave your name and number and I'll pass you to them."),
+                    link: res.link,
+                    chips: res.chips,
+                    lead: true,
+                };
+            }
+            if (res.lead) offered = true;
             var wait = Math.max(0, 550 + Math.min(text.length * 8, 450) - (Date.now() - started));
             setTimeout(function () {
                 typing(false);
@@ -606,13 +644,18 @@
     }
 
     /* ----------------------------------------------------------- lead form */
+    var WA_NUMBER = "962795340107";
+
     function leadCard() {
         var L = lang();
         var card = el("form", "ichat-lead");
         card.noValidate = true;
         var fName = field("text", t("name"), "name", "name");
-        var fContact = field("text", t("contact"), "contact", "tel");
-        fContact.input.setAttribute("dir", "ltr");
+        var fPhone = field("tel", t("phone"), "phone", "tel");
+        fPhone.input.setAttribute("dir", "ltr");
+        fPhone.input.inputMode = "tel";
+        var fEmail = field("email", t("email"), "email", "email");
+        fEmail.input.setAttribute("dir", "ltr");
         var fMsg = field("textarea", t("msg"), "message");
         var honey = el("input");
         honey.type = "checkbox";
@@ -622,70 +665,121 @@
         honey.setAttribute("aria-hidden", "true");
         var status = el("p", "ichat-lead-status");
         status.setAttribute("role", "status");
-        var btn = el("button", "ichat-lead-send", t("submit"));
-        btn.type = "submit";
-        [fName.wrap, fContact.wrap, fMsg.wrap, honey, btn, status].forEach(function (n) { card.appendChild(n); });
+        var actions = el("div", "ichat-lead-actions");
+        var waBtn = el("button", "ichat-lead-send ichat-lead-wa");
+        waBtn.type = "submit";
+        waBtn.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
+        waBtn.appendChild(el("span", null, t("wa")));
+        var mailBtn = el("button", "ichat-lead-send ichat-lead-mail", t("byEmail"));
+        mailBtn.type = "button";
+        actions.appendChild(waBtn);
+        actions.appendChild(mailBtn);
+        [fName.wrap, fPhone.wrap, fEmail.wrap, fMsg.wrap, honey, actions, status].forEach(function (n) { card.appendChild(n); });
         log.appendChild(card);
 
-        card.addEventListener("submit", function (e) {
-            e.preventDefault();
+        function check(needEmail) {
             var name = fName.input.value.trim();
-            var contact = fContact.input.value.trim();
-            var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-            var isPhone = /^[+\d][\d\s\-()]{6,}$/.test(contact);
-            if (name.length < 2 || !(isEmail || isPhone)) {
+            var phone = fPhone.input.value.trim();
+            var email = fEmail.input.value.trim();
+            var phoneOk = /^[+\d][\d\s\-()]{6,}$/.test(phone);
+            var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            status.className = "ichat-lead-status is-error";
+            if (name.length < 2 || !phoneOk) {
                 status.textContent = t("invalid");
-                status.className = "ichat-lead-status is-error";
-                (name.length < 2 ? fName.input : fContact.input).focus();
-                return;
+                (name.length < 2 ? fName.input : fPhone.input).focus();
+                return null;
             }
-            btn.disabled = true;
-            btn.textContent = t("sending");
+            if ((needEmail || email) && !emailOk) {
+                status.textContent = t("invalidEmail");
+                fEmail.input.focus();
+                return null;
+            }
             status.textContent = "";
+            return { name: name, phone: phone, email: emailOk ? email : "", note: fMsg.input.value.trim() };
+        }
+
+        function summary() {
+            // The visitor's own questions, newest last, kept short for a WhatsApp message.
+            var qs = history.filter(function (m) { return m.role === "user"; }).map(function (m) { return "- " + m.content; });
+            var txt = qs.slice(-4).join("\n");
+            return txt.length > 600 ? txt.slice(0, 600) + "…" : txt;
+        }
+
+        function record(d, channel) {
             var transcript = history
-                .map(function (m) { return (m.role === "user" ? "Visitor: " : "Assistant: ") + m.content; })
+                .map(function (m) { return (m.role === "user" ? "Visitor: " : "Saif: ") + m.content; })
                 .join("\n\n");
             var payload = {
                 access_key: WEB3FORMS_KEY,
-                subject: "INVESTCO website chat - " + name,
-                from_name: "INVESTCO GROUP website chat",
-                Name: name,
-                Contact: contact,
-                Message: fMsg.input.value.trim() || "-",
+                subject: "INVESTCO website chat (" + channel + ") - " + d.name,
+                from_name: "INVESTCO GROUP website chat (Saif)",
+                Name: d.name,
+                Phone: d.phone,
+                Email: d.email || "-",
+                Message: d.note || "-",
+                "Prefers": channel,
                 Language: L,
                 Page: location.href,
                 Conversation: transcript || "-",
                 botcheck: honey.checked ? "1" : "",
             };
-            if (isEmail) payload.replyto = contact;
-
+            if (d.email) payload.replyto = d.email;
             var controller = typeof AbortController === "function" ? new AbortController() : null;
             var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
-            fetch("https://api.web3forms.com/submit", {
+            return fetch("https://api.web3forms.com/submit", {
                 method: "POST",
                 headers: { "Content-Type": "application/json", Accept: "application/json" },
                 body: JSON.stringify(payload),
                 signal: controller ? controller.signal : undefined,
             })
                 .then(function (res) {
-                    return res.json().catch(function () { return {}; }).then(function (d) { return res.ok && d.success === true; });
+                    return res.json().catch(function () { return {}; }).then(function (x) { return res.ok && x.success === true; });
                 })
                 .catch(function () { return false; })
                 .then(function (ok) {
                     if (timer) clearTimeout(timer);
-                    if (ok) {
-                        card.classList.add("is-done");
-                        card.textContent = "";
-                        card.appendChild(el("p", "ichat-lead-ok", t("sent")));
-                        setChips("companies", true);
-                    } else {
-                        btn.disabled = false;
-                        btn.textContent = t("submit");
-                        status.textContent = t("failed");
-                        status.className = "ichat-lead-status is-error";
-                    }
-                    scrollDown();
+                    return ok;
                 });
+        }
+
+        function done(message) {
+            card.classList.add("is-done");
+            card.textContent = "";
+            card.appendChild(el("p", "ichat-lead-ok", message));
+            card.appendChild(el("p", "ichat-closing", t("closing")));
+            setChips("companies", true);
+            scrollDown();
+        }
+
+        // WhatsApp first: open it straight from the click (so it isn't blocked), and keep a copy by email.
+        card.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var d = check(false);
+            if (!d) return;
+            var lines = L === "ar"
+                ? ["مرحبا، أنا " + d.name + " (" + d.phone + ")", "جاي من المحادثة مع سيف على موقع INVESTCO."]
+                : ["Hello, I'm " + d.name + " (" + d.phone + ")", "I'm coming from the chat with Saif on the INVESTCO website."];
+            var qs = summary();
+            if (qs) lines.push((L === "ar" ? "أسئلتي:" : "My questions:") + "\n" + qs);
+            if (d.note) lines.push(d.note);
+            window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n\n")), "_blank", "noopener");
+            record(d, "WhatsApp");
+            done(t("sentWa"));
+        });
+
+        mailBtn.addEventListener("click", function () {
+            var d = check(true);
+            if (!d) return;
+            mailBtn.disabled = waBtn.disabled = true;
+            mailBtn.textContent = t("sending");
+            record(d, "Email").then(function (ok) {
+                if (ok) return done(t("sent"));
+                mailBtn.disabled = waBtn.disabled = false;
+                mailBtn.textContent = t("byEmail");
+                status.textContent = t("failed");
+                status.className = "ichat-lead-status is-error";
+                scrollDown();
+            });
         });
 
         function field(type, label, name, auto) {

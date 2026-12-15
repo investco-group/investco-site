@@ -608,3 +608,48 @@
         display: none;
     }
 }
+
+/* ---------- handoff: WhatsApp first, email second ---------- */
+.ichat-lead-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 0.5rem;
+}
+.ichat-lead-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: #1f9d55;
+}
+.ichat-lead-wa i {
+    font-size: 1.15rem;
+}
+@media (hover: hover) and (pointer: fine) {
+    .ichat-lead-wa:hover {
+        background: #188a49;
+    }
+    .ichat-lead-mail:hover {
+        background: var(--gold-soft, rgba(198, 161, 91, 0.14));
+    }
+}
+.ichat-lead-mail {
+    border: 1px solid rgba(11, 61, 46, 0.3);
+    background: transparent;
+    color: var(--ichat-green);
+}
+.ichat-closing {
+    margin-top: 0.6rem !important;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(198, 161, 91, 0.45);
+    color: var(--ichat-green);
+    font-weight: 700;
+}
+.ichat-lead-ok + .ichat-closing {
+    margin-bottom: 0;
+}
+@media (max-width: 380px) {
+    .ichat-lead-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
