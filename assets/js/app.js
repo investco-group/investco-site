@@ -2,15 +2,15 @@
 
 /*
  * CONTACT FORM
- * Messages are delivered to CONTACT_EMAIL through FormSubmit (https://formsubmit.co),
- * a free service that needs no account. The very first message triggers a one-time
- * activation email to CONTACT_EMAIL: open it and click "Activate Form", after that
- * every message arrives normally.
- * Success is shown only when the service confirms delivery; otherwise the visitor
- * sees an error with the email and phone so the enquiry is never lost silently.
+ * Messages are delivered to info@investco-group.com through Web3Forms
+ * (https://web3forms.com, free plan: 250 messages a month). The access key below
+ * is public by design: it can only send messages to that one inbox.
+ * If the service does not confirm within 15 seconds, the visitor sees an error
+ * with the email and phone, so an enquiry is never lost silently.
  */
-var CONTACT_EMAIL = "info@investco-group.com";
-var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
+var WEB3FORMS_KEY = "c78029fc-db27-48c9-861f-4c2f2b2a76e0";
+var FORM_ENDPOINT = "https://api.web3forms.com/submit";
+var FORM_TIMEOUT_MS = 15000;
 
 window.MessagesSystem = {
     submit: function (fields, formEl) {
@@ -18,23 +18,37 @@ window.MessagesSystem = {
         fields.forEach(function (field) {
             payload[field.label] = field.value;
         });
-        payload._subject = "INVESTCO GROUP website enquiry - " + formEl.name.value;
-        payload._replyto = formEl.email.value;
-        payload._template = "table";
-        payload._honey = formEl._honey ? formEl._honey.value : "";
-        payload._url = window.location.href;
+        payload.access_key = WEB3FORMS_KEY;
+        payload.subject = "INVESTCO GROUP website enquiry - " + formEl.name.value;
+        payload.from_name = "INVESTCO GROUP website";
+        payload.replyto = formEl.email.value;
+        payload.botcheck = formEl._honey ? formEl._honey.value : "";
+        payload.page = window.location.href;
+
+        var controller = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = controller
+            ? setTimeout(function () {
+                  controller.abort();
+              }, FORM_TIMEOUT_MS)
+            : null;
+
         return fetch(FORM_ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined,
         })
             .then(function (res) {
                 return res.json().catch(function () {
                     return {};
                 }).then(function (data) {
-                    var ok = res.ok && (data.success === true || data.success === "true");
-                    return { success: ok };
+                    return { success: res.ok && data.success === true };
                 });
+            })
+            .finally(function () {
+                if (timer) {
+                    clearTimeout(timer);
+                }
             });
     },
 };
