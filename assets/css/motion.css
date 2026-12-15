@@ -1,5 +1,12 @@
 /* Motion polish (loaded last on every page).
-   Curves come from theme.css: --ease-out, --ease-in-out, --ease-drawer. */
+   Curves are also defined in theme.css; repeated here so they work even when a
+   visitor's browser still has an older theme.css cached. */
+
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
 
 /* Desktop "sectors" / "news" dropdown: drops from its menu item instead of only fading */
 .nav-dropdown-panel {
