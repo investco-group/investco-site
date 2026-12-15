@@ -1,0 +1,133 @@
+/* Motion polish (loaded last on every page).
+   Curves come from theme.css: --ease-out, --ease-in-out, --ease-drawer. */
+
+/* Desktop "sectors" / "news" dropdown: drops from its menu item instead of only fading */
+.nav-dropdown-panel {
+    transform: translateX(-50%) translateY(-6px) scale(0.97);
+    transform-origin: top center;
+    transition:
+        opacity 180ms var(--ease-out),
+        transform 180ms var(--ease-out),
+        visibility 180ms;
+}
+
+.nav-dropdown:hover .nav-dropdown-panel,
+.nav-dropdown.is-open .nav-dropdown-panel {
+    transform: translateX(-50%);
+}
+
+.nav-dropdown-toggle i {
+    transition: transform 200ms var(--ease-out);
+}
+
+/* Phone menu: slides in and out instead of switching on/off */
+.nav-overlay {
+    display: flex;
+    flex-direction: column;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
+    transition:
+        opacity 200ms var(--ease-out),
+        transform 200ms var(--ease-out),
+        visibility 0s linear 200ms;
+}
+
+.nav-overlay.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition:
+        opacity 320ms var(--ease-drawer),
+        transform 320ms var(--ease-drawer),
+        visibility 0s;
+}
+
+/* Menu items follow one after another as the menu opens */
+.nav-overlay nav > * {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+        opacity 120ms ease,
+        transform 120ms ease;
+}
+
+.nav-overlay.is-open nav > * {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity 360ms var(--ease-out),
+        transform 360ms var(--ease-out);
+}
+
+.nav-overlay.is-open nav > :nth-child(1) { transition-delay: 60ms; }
+.nav-overlay.is-open nav > :nth-child(2) { transition-delay: 95ms; }
+.nav-overlay.is-open nav > :nth-child(3) { transition-delay: 130ms; }
+.nav-overlay.is-open nav > :nth-child(4) { transition-delay: 165ms; }
+.nav-overlay.is-open nav > :nth-child(5) { transition-delay: 200ms; }
+.nav-overlay.is-open nav > :nth-child(n + 6) { transition-delay: 230ms; }
+
+/* Press feedback on the remaining buttons */
+.lang-toggle,
+.lang-btn,
+#navOpenButton,
+#navCloseButton,
+.hero-slide-control,
+.hero-slider-nav,
+.faq-question,
+.whatsapp-float {
+    transition-property: transform, background-color, color, border-color, box-shadow, opacity;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+}
+
+.lang-toggle:active,
+.lang-btn:active,
+#navOpenButton:active,
+#navCloseButton:active,
+.hero-slide-control:active,
+.hero-slider-nav:active,
+.whatsapp-float:active {
+    transform: scale(0.94);
+}
+
+.faq-question:active {
+    transform: scale(0.99);
+}
+
+/* Contact form result fades in instead of appearing abruptly */
+@keyframes status-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.form-status.success,
+.form-status.error {
+    animation: status-in 240ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-overlay,
+    .nav-overlay.is-open,
+    .nav-overlay nav > * {
+        transform: none !important;
+    }
+
+    .lang-toggle:active,
+    .lang-btn:active,
+    #navOpenButton:active,
+    #navCloseButton:active,
+    .hero-slide-control:active,
+    .hero-slider-nav:active,
+    .whatsapp-float:active,
+    .faq-question:active,
+    .btn-pill:active,
+    .cert-tab:active,
+    .faq-tab:active {
+        transform: none;
+    }
+}

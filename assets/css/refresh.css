@@ -535,8 +535,8 @@ main > section.relative.isolate:first-child img.aspect-\[4\/3\] {
     opacity: 0;
     transform: translateY(22px);
     transition:
-        opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+        opacity 600ms var(--ease-out) var(--reveal-delay, 0ms),
+        transform 600ms var(--ease-out) var(--reveal-delay, 0ms);
 }
 
 .anim-ready .reveal.is-visible {
@@ -556,8 +556,8 @@ main > section.relative.isolate:first-child img.aspect-\[4\/3\] {
 .anim-ready .reveal.is-visible.vm-card,
 .anim-ready .reveal.is-visible.about-card {
     transition:
-        opacity 800ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 800ms var(--ease-out) var(--reveal-delay, 0ms),
+        transform 450ms var(--ease-out),
         box-shadow 300ms ease,
         border-color 300ms ease,
         background 300ms ease;
@@ -580,31 +580,26 @@ main > section.relative.isolate:first-child img.aspect-\[4\/3\] {
 .anim-ready .hero-section .section-lead,
 .anim-ready .hero-section .text-center > .mt-9,
 .anim-ready .hero-section .hero-media {
-    animation: soft-rise 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: soft-rise 700ms var(--ease-out) both;
 }
 
 .anim-ready .hero-section .hero-title {
-    animation-delay: 120ms;
+    animation-delay: 60ms;
 }
 
 .anim-ready .hero-section .section-lead {
-    animation-delay: 240ms;
+    animation-delay: 120ms;
 }
 
 .anim-ready .hero-section .text-center > .mt-9 {
-    animation-delay: 360ms;
-}
-
-.anim-ready .hero-section .hero-media {
-    animation-delay: 480ms;
-    animation-duration: 1300ms;
+    animation-delay: 180ms;
 }
 
 /* Tabs: the new panel fades in gently */
 @keyframes soft-fade {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(4px);
     }
     to {
         opacity: 1;
@@ -614,45 +609,56 @@ main > section.relative.isolate:first-child img.aspect-\[4\/3\] {
 
 .anim-ready .cert-tabs-ready > .cert-group.is-active,
 .anim-ready .faq-panel.is-active {
-    animation: soft-fade 450ms ease both;
+    animation: soft-fade 200ms var(--ease-out) both;
 }
 
 .cert-tab,
 .faq-tab {
     transition:
-        background 300ms ease,
-        color 300ms ease,
-        border-color 300ms ease,
-        transform 300ms ease;
+        background 200ms ease,
+        color 200ms ease,
+        border-color 200ms ease,
+        transform 160ms var(--ease-out);
 }
 
-.cert-tab:hover,
-.faq-tab:hover {
-    transform: translateY(-2px);
+.cert-tab:active,
+.faq-tab:active {
+    transform: scale(0.97);
 }
 
 /* Sector photos drift slowly on hover */
 .sector-tile-media img {
-    transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 600ms var(--ease-out);
 }
 
-.sector-tile:hover .sector-tile-media img,
+@media (hover: hover) and (pointer: fine) {
+    .sector-tile:hover .sector-tile-media img {
+        transform: scale(1.04);
+    }
+}
+
 .sector-tile:focus-visible .sector-tile-media img {
-    transform: scale(1.07);
+    transform: scale(1.04);
 }
 
 /* Buttons: gentle lift */
 .btn-pill {
     transition:
-        transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 300ms ease,
-        background 300ms ease,
-        color 300ms ease,
-        border-color 300ms ease;
+        transform 160ms var(--ease-out),
+        box-shadow 250ms ease,
+        background 250ms ease,
+        color 250ms ease,
+        border-color 250ms ease;
 }
 
-.btn-pill:hover {
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .btn-pill:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.btn-pill:active {
+    transform: scale(0.97);
 }
 
 /* Header shadow once scrolled */
@@ -680,17 +686,9 @@ main > section.relative.isolate:first-child img.aspect-\[4\/3\] {
 }
 
 .anim-ready .whatsapp-float {
-    animation: soft-ring 2.8s ease-out 2s infinite;
+    animation: soft-ring 2.8s ease-out 2.5s 3;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .whatsapp-float,
-    .btn-pill,
-    .sector-tile-media img {
-        animation: none !important;
-        transition: none !important;
-    }
-}
 
 /* ==========================================================================
    Richer animations (layer 2)
@@ -773,39 +771,24 @@ html[dir="ltr"] .scroll-progress {
 }
 
 .anim-ready .hero-section .hero-title {
-    animation: wipe-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+    animation: wipe-in 700ms var(--ease-out) 60ms both;
 }
 
-@keyframes dot-pulse {
-    0%,
-    100% {
-        box-shadow: 0 0 0 0 rgba(198, 161, 91, 0.6);
-    }
-    50% {
-        box-shadow: 0 0 0 6px rgba(198, 161, 91, 0);
-    }
-}
-
-.kicker::before {
-    animation: dot-pulse 2.4s ease-in-out infinite;
-}
 
 /* Hero video frame: gentle zoom-out on load */
 @keyframes media-in {
     from {
         opacity: 0;
-        transform: scale(0.94) translateY(20px);
-        filter: blur(8px);
+        transform: scale(0.97) translateY(16px);
     }
     to {
         opacity: 1;
         transform: none;
-        filter: none;
     }
 }
 
 .anim-ready .hero-section .hero-media {
-    animation: media-in 1400ms cubic-bezier(0.22, 1, 0.36, 1) 450ms both;
+    animation: media-in 800ms var(--ease-out) 200ms both;
 }
 
 /* Section titles: a short gold line draws itself under the heading */
@@ -818,7 +801,7 @@ html[dir="ltr"] .scroll-progress {
     border-radius: 3px;
     background: linear-gradient(90deg, var(--accent-color), var(--gold-strong));
     transform: scaleX(0);
-    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 350ms);
+    transition: transform 600ms var(--ease-out) calc(var(--reveal-delay, 0ms) + 200ms);
 }
 
 .anim-ready .text-center .section-title.reveal::after {
@@ -837,8 +820,7 @@ html[dir="ltr"] .scroll-progress {
 .anim-ready .reveal.roadmap-step,
 .anim-ready .reveal.news-card,
 .anim-ready .reveal.accred-point {
-    filter: blur(6px);
-    transform: translateY(30px) scale(0.96);
+    transform: translateY(24px) scale(0.98);
 }
 
 .anim-ready .reveal.is-visible.sector-tile,
@@ -848,52 +830,26 @@ html[dir="ltr"] .scroll-progress {
 .anim-ready .reveal.is-visible.roadmap-step,
 .anim-ready .reveal.is-visible.news-card,
 .anim-ready .reveal.is-visible.accred-point {
-    filter: none;
     transform: none;
     transition:
-        opacity 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        filter 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 900ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        opacity 600ms var(--ease-out) var(--reveal-delay, 0ms),
+        transform 600ms var(--ease-out) var(--reveal-delay, 0ms),
         box-shadow 300ms ease,
         border-color 300ms ease,
         background 300ms ease;
 }
 
-/* Sector cards: soft 3D tilt toward the pointer (set by refresh.js) and a light sweep */
-.anim-ready .reveal.is-visible.sector-tile.is-tilting {
-    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
-    transition:
-        transform 200ms ease-out,
-        box-shadow 300ms ease;
-}
-
-.sector-tile-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.28) 48%, transparent 66%);
-    transform: translateX(-120%);
-    transition: transform 1100ms cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-}
-
-.sector-tile:hover .sector-tile-media::after {
-    transform: translateX(120%);
-}
-
+/* Sector cards: calm hover (image zoom + arrow nudge only) */
 .sector-tile-icon {
     transition:
-        transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 500ms var(--ease-out),
         background 300ms ease,
         color 300ms ease;
 }
 
-.sector-tile:hover .sector-tile-icon {
-    transform: rotate(-8deg) scale(1.1);
-}
 
 .sector-tile-more i {
-    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 400ms var(--ease-out);
 }
 
 .sector-tile:hover .sector-tile-more i {
@@ -917,7 +873,7 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
     background: linear-gradient(180deg, var(--dark-bg), var(--primary-color));
     transform: scaleY(1);
     transform-origin: top;
-    transition: transform 1200ms cubic-bezier(0.77, 0, 0.18, 1);
+    transition: transform 900ms var(--ease-in-out);
     pointer-events: none;
 }
 
@@ -926,8 +882,8 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
 }
 
 .anim-ready .reveal-img img {
-    transform: scale(1.18);
-    transition: transform 1800ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: scale(1.1);
+    transition: transform 1100ms var(--ease-out);
 }
 
 .anim-ready .reveal-img.is-visible img {
@@ -937,13 +893,15 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
 /* Values: icons bob on hover, cards glow */
 .value-icon {
     transition:
-        transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 500ms var(--ease-out),
         background 300ms ease,
         color 300ms ease;
 }
 
-.value-item:hover .value-icon {
-    transform: translateY(-4px) rotate(-10deg) scale(1.08);
+@media (hover: hover) and (pointer: fine) {
+    .value-item:hover .value-icon {
+        transform: translateY(-3px);
+    }
 }
 
 #values .value-item:hover {
@@ -951,19 +909,8 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
 }
 
 /* Dark bands: very slow shifting light */
-@keyframes band-shift {
-    0%,
-    100% {
-        background-position: 0% 0%, 0 0;
-    }
-    50% {
-        background-position: 60% 40%, 0 0;
-    }
-}
-
 #values {
     background-size: 160% 160%, auto;
-    animation: band-shift 18s ease-in-out infinite;
 }
 
 /* Stats glow when counting */
@@ -977,14 +924,14 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
 
 /* Contact icons pop in */
 .anim-ready .reveal.contact-icon {
-    transform: scale(0.4);
+    transform: scale(0.85);
 }
 
 .anim-ready .reveal.is-visible.contact-icon {
     transform: none;
     transition:
-        opacity 500ms ease var(--reveal-delay, 0ms),
-        transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+        opacity 400ms ease var(--reveal-delay, 0ms),
+        transform 500ms var(--ease-out) var(--reveal-delay, 0ms);
 }
 
 /* Gold buttons: a light sweep on hover */
@@ -1001,11 +948,13 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
     z-index: -1;
     background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
     transform: translateX(-130%);
-    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 800ms var(--ease-out);
 }
 
-.btn-gold:hover::after {
-    transform: translateX(130%);
+@media (hover: hover) and (pointer: fine) {
+    .btn-gold:hover::after {
+        transform: translateX(130%);
+    }
 }
 
 /* Nav links: gold underline grows on hover */
@@ -1022,7 +971,7 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
     border-radius: 2px;
     background: var(--accent-color);
     transform: scaleX(0);
-    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 350ms var(--ease-out);
 }
 
 .site-header .nav-link:hover::after {
@@ -1034,14 +983,14 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
     opacity: 0;
     transform: translateY(-6px);
     transition:
-        opacity 400ms ease,
-        transform 400ms ease;
+        opacity 300ms var(--ease-out),
+        transform 300ms var(--ease-out);
 }
 
 .faq-item.is-open .faq-answer p {
     opacity: 1;
     transform: none;
-    transition-delay: 120ms;
+    transition-delay: 80ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1049,7 +998,8 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
     *::before,
     *::after {
         animation: none !important;
-        transition: none !important;
+        transition-property: opacity, color, background-color, border-color, box-shadow, visibility !important;
+        scroll-behavior: auto !important;
     }
 
     .scroll-progress {
@@ -1154,7 +1104,7 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
         border-radius: 999px;
         background: rgba(11, 61, 46, 0.18);
         transition:
-            width 350ms cubic-bezier(0.22, 1, 0.36, 1),
+            width 350ms var(--ease-out),
             background 350ms ease;
     }
 
@@ -1306,11 +1256,11 @@ html[dir="ltr"] .sector-tile:hover .sector-tile-more i {
         color: var(--gold-strong);
         box-shadow: 0 10px 26px rgba(7, 42, 31, 0.3);
         opacity: 0;
-        transform: translateY(16px) scale(0.8);
+        transform: translateY(12px) scale(0.92);
         pointer-events: none;
         transition:
-            opacity 350ms ease,
-            transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+            opacity 250ms ease,
+            transform 300ms var(--ease-out);
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
     }

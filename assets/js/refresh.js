@@ -125,8 +125,8 @@ document.addEventListener("DOMContentLoaded", function () {
             var siblings = Array.prototype.filter.call(el.parentElement.children, function (c) {
                 return items.indexOf(c) !== -1;
             });
-            var i = Math.min(siblings.indexOf(el), 6);
-            el.style.setProperty("--reveal-delay", i * 80 + "ms");
+            var i = Math.min(siblings.indexOf(el), 5);
+            el.style.setProperty("--reveal-delay", i * 60 + "ms");
             el.classList.add("reveal");
         });
 
@@ -205,25 +205,6 @@ document.addEventListener("DOMContentLoaded", function () {
             { passive: true }
         );
         onFrame();
-
-        /* Sector cards tilt softly toward the pointer (mouse only) */
-        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-            document.querySelectorAll(".sector-tile").forEach(function (tile) {
-                tile.addEventListener("pointermove", function (e) {
-                    var r = tile.getBoundingClientRect();
-                    var x = (e.clientX - r.left) / r.width - 0.5;
-                    var y = (e.clientY - r.top) / r.height - 0.5;
-                    tile.style.setProperty("--ry", (x * 7).toFixed(2) + "deg");
-                    tile.style.setProperty("--rx", (y * -7).toFixed(2) + "deg");
-                    tile.classList.add("is-tilting");
-                });
-                tile.addEventListener("pointerleave", function () {
-                    tile.classList.remove("is-tilting");
-                    tile.style.removeProperty("--rx");
-                    tile.style.removeProperty("--ry");
-                });
-            });
-        }
 
         /* Header gets a soft shadow once the page is scrolled */
         var header = document.querySelector(".site-header");
