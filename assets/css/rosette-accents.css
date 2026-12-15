@@ -722,3 +722,106 @@ html[dir="ltr"] .ros-cap-more::after {
         min-height: 9rem;
     }
 }
+
+/* ==========================================================================
+   Wheel sound: the pointer kicks at every tick, and a button mutes the sound
+   ========================================================================== */
+.ros-map.is-wheel .ros-pointer {
+    transform-origin: 50% 0;
+}
+
+.ros-map.is-wheel .ros-pointer.kick-r {
+    animation: ros-kick-r 140ms var(--ease-out);
+}
+
+.ros-map.is-wheel .ros-pointer.kick-l {
+    animation: ros-kick-l 140ms var(--ease-out);
+}
+
+@keyframes ros-kick-r {
+    30% {
+        transform: translateX(-50%) rotate(-14deg);
+    }
+}
+
+@keyframes ros-kick-l {
+    30% {
+        transform: translateX(-50%) rotate(14deg);
+    }
+}
+
+.ros-sound {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-top: 0.25rem;
+    border: 1px solid rgba(11, 61, 46, 0.2);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ros-green);
+    cursor: pointer;
+    transition:
+        background-color 180ms var(--ease-out),
+        transform 160ms var(--ease-out);
+}
+
+.ros-sound:hover {
+    background: rgba(198, 161, 91, 0.14);
+}
+
+.ros-sound:active {
+    transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ros-map.is-wheel .ros-pointer.kick-r,
+    .ros-map.is-wheel .ros-pointer.kick-l {
+        animation: none;
+    }
+}
+
+/* ==========================================================================
+   The same faint rosette drawing behind the "contact us" section
+   ========================================================================== */
+#contact {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#contact > .ros-watermark {
+    top: 50%;
+    left: auto;
+    right: -8%;
+    z-index: -1;
+    width: min(70vw, 720px);
+    transform: translateY(-50%);
+    opacity: 0.16;
+}
+
+html[dir="ltr"] #contact > .ros-watermark {
+    right: auto;
+    left: -8%;
+}
+
+@media (max-width: 1023px) {
+    #contact > .ros-watermark {
+        top: 0;
+        right: 50%;
+        width: 140%;
+        transform: translate(50%, -30%);
+        opacity: 0.12;
+    }
+
+    html[dir="ltr"] #contact > .ros-watermark {
+        left: auto;
+        right: 50%;
+    }
+}
+
+.ros-map .ros-sound {
+    display: flex;
+    margin: 0.25rem auto 0;
+}

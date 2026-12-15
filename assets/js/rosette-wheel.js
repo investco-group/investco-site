@@ -11,13 +11,97 @@
     var STEP = 60; // six companies
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    /* Classic roulette "tick" made in the browser (no sound file), plus the pointer's kick.
+       Sound starts only after the visitor touches the wheel, and can be muted. */
+    function makeTicker(ros, pointer) {
+        var ctx = null;
+        var last = 0;
+        var noise = null;
+        var muted = false;
+        try { muted = window.localStorage.getItem("investco_wheel_sound") === "off"; } catch (e) { /* ignore */ }
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ros-sound";
+        ros.appendChild(btn);
+        function paint() {
+            btn.setAttribute("aria-pressed", muted ? "false" : "true");
+            btn.setAttribute("aria-label", muted ? "تشغيل صوت العجلة" : "كتم صوت العجلة");
+            btn.innerHTML = '<i class="fa-solid ' + (muted ? "fa-volume-xmark" : "fa-volume-high") + '" aria-hidden="true"></i>';
+        }
+        paint();
+        btn.addEventListener("click", function () {
+            muted = !muted;
+            try { window.localStorage.setItem("investco_wheel_sound", muted ? "off" : "on"); } catch (e) { /* ignore */ }
+            paint();
+        });
+
+        function wake() {
+            if (muted) return;
+            try {
+                if (!ctx) {
+                    var AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) ctx = new AC();
+                }
+                if (ctx && ctx.state === "suspended") ctx.resume();
+            } catch (e) { ctx = null; }
+        }
+
+        function tick(dir) {
+            var now = performance.now();
+            pointer.classList.remove("kick-l", "kick-r");
+            void pointer.offsetWidth;
+            pointer.classList.add(dir > 0 ? "kick-r" : "kick-l");
+            if (muted || !ctx || now - last < 26) return;
+            last = now;
+            /* classic roulette clack: a very short burst of filtered noise (the peg striking
+               the pointer) over a tiny low knock (the wooden body), varied a little each time */
+            var t = ctx.currentTime;
+            if (!noise) {
+                noise = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.04), ctx.sampleRate);
+                var d = noise.getChannelData(0);
+                for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+            }
+            var src = ctx.createBufferSource();
+            src.buffer = noise;
+            src.playbackRate.value = 0.9 + Math.random() * 0.25;
+            var band = ctx.createBiquadFilter();
+            band.type = "bandpass";
+            band.frequency.value = 2600 + Math.random() * 700;
+            band.Q.value = 1.4;
+            var g1 = ctx.createGain();
+            g1.gain.setValueAtTime(0.0001, t);
+            g1.gain.exponentialRampToValueAtTime(0.55, t + 0.0015);
+            g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+            src.connect(band).connect(g1).connect(ctx.destination);
+            src.start(t);
+            src.stop(t + 0.03);
+
+            var knock = ctx.createOscillator();
+            var g2 = ctx.createGain();
+            knock.type = "sine";
+            knock.frequency.setValueAtTime(420, t);
+            knock.frequency.exponentialRampToValueAtTime(180, t + 0.02);
+            g2.gain.setValueAtTime(0.0001, t);
+            g2.gain.exponentialRampToValueAtTime(0.16, t + 0.002);
+            g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+            knock.connect(g2).connect(ctx.destination);
+            knock.start(t);
+            knock.stop(t + 0.035);
+        }
+
+        return { tick: tick, wake: wake };
+    }
+
     function initWheel(ros) {
         var fig = ros.querySelector(".ros-figure");
         var svg = ros.querySelector(".ros-svg");
         var labels = Array.prototype.slice.call(ros.querySelectorAll(".ros-label"));
         if (!fig || !svg || !labels.length) return;
 
-        var R = 44; // label distance from centre, % of the box (the drawing is set a little smaller in CSS)
+        // label distance from centre, % of the box
+        var prize = ros.classList.contains("is-prize");
+        var R = prize ? 26.5 : 44;
         var angle = 0; // degrees, clockwise
         var raf = null;
         var drag = null;
@@ -38,8 +122,19 @@
             return ((a % 360) + 360) % 360;
         }
 
+        /* prize wheel: a peg passes the pointer every 20 degrees -> "tick" */
+        var sound = makeTicker(ros, pointer);
+        var pegIndex = Math.floor((angle - 10) / 20);
+
         function render() {
             svg.style.transform = "rotate(" + angle + "deg)";
+            if (sound) {
+                var idx = Math.floor((angle - 10) / 20);
+                if (idx !== pegIndex) {
+                    sound.tick(idx > pegIndex ? 1 : -1);
+                    pegIndex = idx;
+                }
+            }
             labels.forEach(function (l, i) {
                 var a = ((-90 + STEP * i + angle) * Math.PI) / 180;
                 l.style.left = 50 + R * Math.cos(a) + "%";
@@ -111,6 +206,7 @@
 
         fig.addEventListener("pointerdown", function (e) {
             if (e.button !== undefined && e.button !== 0) return;
+            if (sound) sound.wake();
             stop(); // catch it mid-spin
             drag = {
                 id: e.pointerId,
@@ -205,6 +301,7 @@
 
         function turnTo(a) {
             stop();
+            if (sound) sound.wake();
             if (reduce) {
                 angle = a;
                 render();
