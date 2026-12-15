@@ -77,7 +77,8 @@ def svg(current=None):
 def rosette(prefix="", current=None, variant="hero"):
     """variant: 'hero' (with caption and intro), 'map' (caption without intro) or 'mini'."""
     cls = f"ros ros-{variant}"
-    out = [f'<div class="{cls}" data-rosette>']
+    wheel = " data-wheel" if variant == "map" else ""
+    out = [f'<div class="{cls}" data-rosette{wheel}>']
     out.append('<div class="ros-figure">')
     out.append(svg(current))
     out.append(

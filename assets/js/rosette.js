@@ -13,6 +13,8 @@
             : [];
 
         function light(i) {
+            /* on the spinning wheel, "nothing hovered" means the company under the pointer */
+            if (i === null && ros.dataset.selected !== undefined) i = ros.dataset.selected;
             ros.classList.toggle("has-focus", i !== null);
             petals.forEach(function (p) {
                 p.classList.toggle("is-lit", String(i) === p.getAttribute("data-petal"));
@@ -32,21 +34,22 @@
 
         labels.forEach(function (l) {
             var i = l.getAttribute("data-petal");
-            l.addEventListener("pointerenter", function () { light(i); });
-            l.addEventListener("focus", function () { light(i); });
+            l.addEventListener("pointerenter", function () { if (!ros.classList.contains("is-wheel")) light(i); });
+            l.addEventListener("focus", function () { if (!ros.classList.contains("is-wheel")) light(i); });
             l.addEventListener("blur", function () { light(null); });
         });
 
         ros.querySelectorAll(".ros-petal").forEach(function (p) {
             var i = p.getAttribute("data-petal");
             var link = ros.querySelector('.ros-label[data-petal="' + i + '"]');
-            p.addEventListener("pointerenter", function () { light(i); });
+            p.addEventListener("pointerenter", function () { if (!ros.classList.contains("is-wheel")) light(i); });
             p.addEventListener("click", function () {
                 if (link) window.location.href = link.getAttribute("href");
             });
         });
 
         ros.querySelector(".ros-figure").addEventListener("pointerleave", function () { light(null); });
+        ros._light = light;
 
         /* Home map: hovering a company card lights its petal too */
         if (ros.classList.contains("ros-map")) {
@@ -55,7 +58,7 @@
                 var link = ros.querySelector('.ros-label[href="' + href + '"]');
                 if (!link) return;
                 var i = link.getAttribute("data-petal");
-                tile.addEventListener("pointerenter", function () { light(i); });
+                tile.addEventListener("pointerenter", function () { if (!ros.classList.contains("is-wheel")) light(i); });
                 tile.addEventListener("pointerleave", function () { light(null); });
             });
         }

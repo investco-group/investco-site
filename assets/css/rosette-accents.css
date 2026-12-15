@@ -616,3 +616,71 @@ html[dir="ltr"] .ros-cap-more::after {
         stroke-width 180ms var(--ease-out),
         opacity 180ms var(--ease-out);
 }
+
+/* ==========================================================================
+   The rosette as a wheel you can spin (assets/js/rosette-wheel.js)
+   ========================================================================== */
+.ros-map.is-wheel .ros-figure {
+    cursor: grab;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ros-map.is-wheel.is-dragging .ros-figure {
+    cursor: grabbing;
+}
+
+.ros-map.is-wheel .ros-svg {
+    will-change: transform;
+}
+
+.ros-map.is-wheel .ros-label {
+    -webkit-user-drag: none;
+}
+
+.ros-map.is-wheel .ros-figure:focus-visible {
+    outline: 2px solid var(--ros-gold);
+    outline-offset: 6px;
+    border-radius: 50%;
+}
+
+/* gold pointer above the top petal: the company it marks is the selected one */
+.ros-pointer {
+    position: absolute;
+    top: 13.4%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-inline: 9px solid transparent;
+    border-top: 13px solid var(--ros-gold);
+    transform: translateX(-50%);
+    filter: drop-shadow(0 2px 3px rgba(7, 42, 31, 0.25));
+    pointer-events: none;
+}
+
+/* only dim the other companies while someone is actually pointing at one */
+.ros-map.is-wheel.has-focus .ros-petal:not(.is-lit),
+.ros-map.is-wheel.has-focus .ros-label:not(.is-lit) {
+    opacity: 1;
+}
+
+
+.ros-map.is-wheel.is-dragging .ros-petal,
+.ros-map.is-wheel.is-dragging .ros-label {
+    opacity: 1 !important;
+}
+
+/* the selected company's description is shown on phones too */
+@media (hover: none), (pointer: coarse) {
+    .ros-map.is-wheel .ros-caption {
+        display: block;
+    }
+}
+
+@media (max-width: 639px) {
+    .ros-map.is-wheel .ros-caption {
+        min-height: 8.75rem;
+    }
+}
