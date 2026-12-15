@@ -519,3 +519,100 @@ html[dir="ltr"] .ros-cap-more::after {
         padding: 0.3rem 0.45rem;
     }
 }
+
+/* ==========================================================================
+   Entrance choreography (Emil Kowalski method), final word on timing.
+   Lead: the logo, then the six petals growing out of it like a wave.
+   Support: each company name lands as its petal reaches the tip.
+   Decoration (construction circles, hexagon, dashed ring, beads): fade only.
+   Cut: the separate gold "bloom" pass (a second entrance on the same petals).
+   Whole group settles in about 1.3s. Hover is colour only, no movement.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+    /* decoration: no drawing, just appears softly */
+    .ros-map.is-inview .ros-construct circle,
+    .ros-map.is-inview .ros-hex,
+    .ros-map.is-inview .ros-ring-outer {
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+        animation: ros-fade 700ms var(--ease-out) 120ms backwards;
+    }
+
+    .ros-map.is-inview .ros-ring-outer {
+        stroke-dasharray: 0.004 0.01;
+    }
+
+    /* the ring draws round once, together with the logo */
+    .ros-map.is-inview .ros-ring:not(.ros-ring-outer) {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: ros-draw 900ms var(--ease-in-out) forwards;
+    }
+
+    .ros-map.is-inview .ros-centre {
+        animation: ros-centre-in 520ms var(--ease-out) backwards;
+    }
+
+    .ros-map.is-inview .ros-core {
+        animation: ros-fade 400ms var(--ease-out) backwards;
+    }
+
+    /* lead: petals draw out from the centre, gaps shrinking (a wave, not a queue) */
+    .ros-map.is-inview .ros-petal {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: ros-draw 700ms var(--ease-out) forwards;
+    }
+
+    .ros-map.is-inview .ros-petal[data-petal="0"] { animation-delay: 150ms; }
+    .ros-map.is-inview .ros-petal[data-petal="1"] { animation-delay: 220ms; }
+    .ros-map.is-inview .ros-petal[data-petal="2"] { animation-delay: 280ms; }
+    .ros-map.is-inview .ros-petal[data-petal="3"] { animation-delay: 330ms; }
+    .ros-map.is-inview .ros-petal[data-petal="4"] { animation-delay: 370ms; }
+    .ros-map.is-inview .ros-petal[data-petal="5"] { animation-delay: 400ms; }
+
+    /* support: each name and tip bead land as their petal reaches the tip (+450ms) */
+    .ros-map.is-inview .ros-label {
+        animation: ros-label-in 450ms var(--ease-out) backwards;
+    }
+
+    .ros-map.is-inview .ros-bead {
+        animation: ros-fade 300ms var(--ease-out) backwards;
+    }
+
+    .ros-map.is-inview .ros-label[data-petal="0"], .ros-map.is-inview .ros-bead[data-petal="0"] { animation-delay: 600ms; }
+    .ros-map.is-inview .ros-label[data-petal="1"], .ros-map.is-inview .ros-bead[data-petal="1"] { animation-delay: 670ms; }
+    .ros-map.is-inview .ros-label[data-petal="2"], .ros-map.is-inview .ros-bead[data-petal="2"] { animation-delay: 730ms; }
+    .ros-map.is-inview .ros-label[data-petal="3"], .ros-map.is-inview .ros-bead[data-petal="3"] { animation-delay: 780ms; }
+    .ros-map.is-inview .ros-label[data-petal="4"], .ros-map.is-inview .ros-bead[data-petal="4"] { animation-delay: 820ms; }
+    .ros-map.is-inview .ros-label[data-petal="5"], .ros-map.is-inview .ros-bead[data-petal="5"] { animation-delay: 850ms; }
+}
+
+@keyframes ros-label-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 6px));
+    }
+}
+
+/* hover: colour and emphasis only; nothing shifts or shrinks */
+.ros-map.has-focus .ros-centre {
+    transform: translate(-50%, -50%);
+}
+
+.ros-map .ros-label.is-lit {
+    transform: translate(-50%, -50%);
+}
+
+.ros-map .ros-label {
+    transition:
+        background-color 180ms var(--ease-out),
+        opacity 180ms var(--ease-out);
+}
+
+.ros-map .ros-petal {
+    transition:
+        fill 180ms var(--ease-out),
+        stroke-width 180ms var(--ease-out),
+        opacity 180ms var(--ease-out);
+}
