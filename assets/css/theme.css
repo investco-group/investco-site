@@ -22,7 +22,7 @@
     --field-bg: #ffffff;
     --shadow-soft: 0 24px 70px rgba(11, 61, 46, 0.1);
     --shadow-button: 0 16px 36px rgba(11, 61, 46, 0.22);
-    --font-heading: "Playfair Display", "Amiri", serif;
+    --font-heading: "Playfair Display", "IBM Plex Sans Arabic", sans-serif;
     --font-body: "Inter", "Tajawal", sans-serif;
-    --font-logo: "Playfair Display", "Amiri", serif;
+    --font-logo: "Playfair Display", "IBM Plex Sans Arabic", sans-serif;
 }
