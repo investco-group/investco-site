@@ -103,7 +103,8 @@ def rosette(prefix="", current=None, variant="hero"):
         for i, (_slug, _name, _href, key) in enumerate(COMPANIES):
             out.append(
                 f'<p class="ros-cap" data-cap="{i}"><strong data-i18n="sectors.{key}.title">{AR_TITLES[key]}</strong>'
-                f'<span data-i18n="sectors.{key}.desc">{AR_DESCS[key]}</span></p>'
+                f'<span data-i18n="sectors.{key}.desc">{AR_DESCS[key]}</span>'
+                f'<em class="ros-cap-more"><span data-i18n="sector.learn">اعرف المزيد</span></em></p>'
             )
         out.append("</div>")
     out.append("</div>")
