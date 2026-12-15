@@ -360,8 +360,8 @@
 }
 
 .ros-map .ros-brand {
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
 }
 
 .ros-map .ros-name {
@@ -417,7 +417,8 @@
 }
 
 .ros-cap-more {
-    display: inline-flex;
+    display: flex;
+    justify-content: center;
     align-items: center;
     gap: 0.4rem;
     margin-top: 0.35rem;
@@ -510,8 +511,8 @@ html[dir="ltr"] .ros-cap-more::after {
     }
 
     .ros-map .ros-brand {
-        font-size: 0.66rem;
-        letter-spacing: 0.06em;
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
     }
 
     .ros-map .ros-label {
