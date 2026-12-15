@@ -886,3 +886,95 @@ html[dir="ltr"] .ros-cap-more::after {
         padding: 0.25rem 0.4rem;
     }
 }
+
+/* ==========================================================================
+   Seal, simplified to match the chosen concept: names scale with the seal so
+   they always sit inside the band; no shadow, no glow, no gold tag.
+   ========================================================================== */
+.ros-map.is-seal {
+    width: min(100%, 38rem);
+}
+
+.ros-map.is-seal .ros-figure {
+    container-type: inline-size;
+    filter: none;
+}
+
+.ros-map.is-seal .ros-label,
+.ros-map.is-seal .ros-label:hover,
+.ros-map.is-seal .ros-label:focus-visible,
+.ros-map.is-seal .ros-label.is-lit {
+    min-width: 0;
+    min-height: 0;
+    padding: 0.2em 0.3em;
+    background: none;
+    transform: translate(-50%, -50%);
+}
+
+.ros-map.is-seal .ros-brand {
+    font-size: 1.8cqw;
+    letter-spacing: 0.12em;
+    color: rgba(238, 244, 240, 0.72);
+}
+
+.ros-map.is-seal .ros-name {
+    margin-top: 0.1em;
+    font-size: 3.5cqw;
+    color: var(--ros-gold);
+}
+
+.ros-map.is-seal .ros-label.is-lit .ros-brand {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.ros-map.is-seal .ros-label.is-lit .ros-name {
+    color: #fff;
+}
+
+.ros-map.is-seal .seal-slot,
+.ros-map.is-seal .seal-slot.is-lit {
+    fill: rgba(0, 0, 0, 0);
+}
+
+.ros-map.is-seal .ros-pointer {
+    top: 3.6%;
+    border-inline-width: 8px;
+    border-top-width: 11px;
+    filter: none;
+}
+
+@media (max-width: 639px) {
+    .ros-map.is-seal {
+        width: 100%;
+    }
+
+    .ros-map.is-seal .ros-brand {
+        font-size: 2.2cqw;
+        letter-spacing: 0.02em;
+    }
+
+    .ros-map.is-seal .ros-name {
+        font-size: 3.8cqw;
+    }
+
+    .ros-map.is-seal .ros-label {
+        padding: 0.15em 0.2em;
+    }
+}
+
+/* close the seam where the rings start and finish drawing */
+@media (prefers-reduced-motion: no-preference) {
+    .ros-map.is-seal.is-inview .seal-ring {
+        stroke-dasharray: 1.02;
+        animation-name: seal-ring-draw;
+    }
+}
+
+@keyframes seal-ring-draw {
+    from {
+        stroke-dashoffset: 1.02;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
