@@ -105,7 +105,7 @@ def rosette(prefix="", current=None, variant="hero"):
             out.append(
                 f'<p class="ros-cap" data-cap="{i}"><strong data-i18n="sectors.{key}.title">{AR_TITLES[key]}</strong>'
                 f'<span data-i18n="sectors.{key}.desc">{AR_DESCS[key]}</span>'
-                f'<em class="ros-cap-more"><span data-i18n="sector.learn">اعرف المزيد</span></em></p>'
+                f'<a class="ros-cap-more" href="{prefix}{_href}" tabindex="-1"><span data-i18n="sector.learn">اعرف المزيد</span></a></p>'
             )
         out.append("</div>")
     out.append("</div>")

@@ -17,7 +17,7 @@
         var labels = Array.prototype.slice.call(ros.querySelectorAll(".ros-label"));
         if (!fig || !svg || !labels.length) return;
 
-        var R = 41.5; // label distance from centre, % of the box (matches tools/rosette.py)
+        var R = 44; // label distance from centre, % of the box (the drawing is set a little smaller in CSS)
         var angle = 0; // degrees, clockwise
         var raf = null;
         var drag = null;
@@ -51,6 +51,11 @@
                 selected = top;
                 ros.dataset.selected = String(top);
                 if (ros._light) ros._light(null);
+                // only the shown "learn more" link can be reached with the keyboard
+                ros.querySelectorAll(".ros-cap").forEach(function (c) {
+                    var more = c.querySelector(".ros-cap-more");
+                    if (more) more.setAttribute("tabindex", c.getAttribute("data-cap") === String(top) ? "0" : "-1");
+                });
             }
         }
 
@@ -156,7 +161,9 @@
         fig.addEventListener("pointerup", release);
         fig.addEventListener("pointercancel", release);
 
-        // a drag is not a click: don't open a company page at the end of a spin
+        // a drag is not a click: don't open a company page at the end of a spin.
+        // A click on a company name turns that company to the pointer; a click on the
+        // name that is already under the pointer opens its page.
         fig.addEventListener(
             "click",
             function (e) {
@@ -164,10 +171,24 @@
                     e.preventDefault();
                     e.stopPropagation();
                     dragged = false;
+                    return;
                 }
+                var label = e.target.closest ? e.target.closest(".ros-label") : null;
+                if (!label) return;
+                var i = Number(label.getAttribute("data-petal"));
+                if (i === selected) return; // already at the top: follow the link
+                e.preventDefault();
+                e.stopPropagation();
+                spinTo(i);
             },
             true
         );
+
+        function spinTo(i) {
+            var delta = norm(-STEP * i - angle);
+            if (delta > 180) delta -= 360;
+            turnTo(angle + delta);
+        }
 
         // clicking a petal (not a name) spins that company to the pointer
         ros.querySelectorAll(".ros-petal").forEach(function (p) {
@@ -176,10 +197,7 @@
                 function (e) {
                     e.stopImmediatePropagation();
                     if (dragged) return;
-                    var i = Number(p.getAttribute("data-petal"));
-                    var delta = norm(-STEP * i - angle);
-                    if (delta > 180) delta -= 360;
-                    turnTo(angle + delta);
+                    spinTo(Number(p.getAttribute("data-petal")));
                 },
                 true
             );

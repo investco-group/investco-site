@@ -684,3 +684,41 @@ html[dir="ltr"] .ros-cap-more::after {
         min-height: 8.75rem;
     }
 }
+
+/* wheel: drawing set a little smaller so the side names breathe; names sit further out */
+.ros-map.is-wheel .ros-svg {
+    inset: 3.5%;
+    width: 93%;
+    height: 93%;
+}
+
+.ros-map.is-wheel .ros-pointer {
+    top: 15%;
+}
+
+/* "learn more" under the wheel is a real link to the selected company */
+.ros-map .ros-cap.is-shown {
+    pointer-events: auto;
+}
+
+.ros-map .ros-cap-more {
+    width: max-content;
+    margin-inline: auto;
+    min-height: 44px;
+    align-items: center;
+    text-decoration: none;
+}
+
+.ros-map .ros-cap-more:hover {
+    color: var(--ros-green);
+}
+
+.ros-map.is-wheel .ros-caption {
+    min-height: 7.25rem;
+}
+
+@media (max-width: 639px) {
+    .ros-map.is-wheel .ros-caption {
+        min-height: 9rem;
+    }
+}
