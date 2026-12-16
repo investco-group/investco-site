@@ -52,6 +52,11 @@
             more: "اعرف أكثر",
             typing: "سيف بيكتب",
             companies: "شركاتنا",
+            mic: "احكي بصوتك",
+            micStop: "خلصت، ابعت",
+            listening: "عم بسمعك… احكي",
+            micDenied: "ما قدرت أوصل للمايك. اسمحلي أستخدمه من إعدادات المتصفح، أو اكتبلي سؤالك عادي.",
+            micNothing: "ما سمعت إشي، جرّب مرة ثانية وقرّب من المايك، أو اكتبلي سؤالك.",
         },
         en: {
             open: "Chat with Saif",
@@ -82,6 +87,11 @@
             more: "Learn more",
             typing: "Saif is typing",
             companies: "Our companies",
+            mic: "Speak your question",
+            micStop: "Done, send it",
+            listening: "Listening… go ahead",
+            micDenied: "I couldn't use the microphone. Allow it in your browser settings, or just type your question.",
+            micNothing: "I didn't hear anything. Try again a little closer to the mic, or type your question.",
         },
     };
     /* ------------------------------------------------------ knowledge base */
@@ -124,7 +134,7 @@
     // Questions from the site FAQ, by company.
     var FAQ = [
         { co: "cert", q: { ar: "كيف بطلع شهادة ISO؟", en: "How do I get ISO certified?" }, keys: ["كيف", "احصل", "اطلع", "بطلع", "خطوات", "مراحل", "how", "get", "steps", "process"], ar: "بنمشي معك خطوة خطوة: أول إشي بنقيّم جاهزية منشأتك، بعدين تدقيق المرحلة الأولى والثانية، وبعدها المراجعة الفنية وقرار المنح وإصدار الشهادة. وخلال دورة الشهادة في تدقيقات متابعة دورية.", en: "We go step by step: a readiness assessment, then the Stage 1 and Stage 2 audits, then the technical review, the certification decision and issuing the certificate, with periodic surveillance audits during the certificate cycle." },
-        { co: "cert", q: { ar: "قديش بتاخد الشهادة وقت؟", en: "How long does it take?" }, keys: ["مده", "وقت", "تستغرق", "تاخذ", "بتاخد", "قديش", "long", "duration", "weeks", "months"], ar: "المدة بتختلف حسب حجم منشأتك وقديش جاهزة. وسرعة الإصدار من أكثر الإشي اللي بيميّزنا. فريقنا بيحدّدلك المدة بالزبط بعد ما يعرف وضعك.", en: "It depends on the size and readiness of your organisation, and fast issuing is one of the things we're known for. Our team will give you an exact timeline once they know your situation.", lead: true },
+        { co: "cert", q: { ar: "قديش بتاخد الشهادة وقت؟", en: "How long does it take?" }, keys: ["مده", "وقت", "تستغرق", "تاخذ", "بتاخد", "قديش بتاخد", "قديش بدها", "long", "duration", "weeks", "months"], ar: "المدة بتختلف حسب حجم منشأتك وقديش جاهزة. وسرعة الإصدار من أكثر الإشي اللي بيميّزنا. فريقنا بيحدّدلك المدة بالزبط بعد ما يعرف وضعك.", en: "It depends on the size and readiness of your organisation, and fast issuing is one of the things we're known for. Our team will give you an exact timeline once they know your situation.", lead: true },
         { co: "cert", q: { ar: "مين الاعتماد تبعكم؟", en: "Who accredits you?" }, keys: ["معترف", "دولي", "iaf", "mla", "uaf", "recogn", "international", "accredit", "اعتمادكم", "الاعتماد", "معتمد"], ar: "اعتمادنا أمريكي من هيئة الاعتماد UAF، وشهاداتنا معترف فيها دوليًا من المنتدى الدولي للاعتماد IAF، ومشمولة باتفاقية الاعتراف المتبادل MLA، وصادرة وفق معايير الآيزو الدولية.", en: "Our accreditation is American, from the UAF accreditation body. Our certificates are internationally recognised by the International Accreditation Forum (IAF), covered by the MLA, and issued to international ISO standards." },
         { co: "tech", q: { ar: "بتعملوا حلول على مقاس شغلي؟", en: "Do you build custom solutions?" }, keys: ["مخصص", "خاص", "حسب", "مقاس", "custom", "tailor", "bespoke"], ar: "أكيد، بنصمّم ونطوّر الحل حسب احتياج شغلك وأهدافه، مش قوالب جاهزة. وبنخلّيه قابل يكبر مع شغلك.", en: "Yes. We design and build around your needs and goals, not off-the-shelf templates, and make it ready to grow with your business." },
         { co: "tech", q: { ar: "في دعم فني بعد التسليم؟", en: "Is there support after delivery?" }, keys: ["دعم", "صيانه", "بعد التسليم", "support", "maintenance", "after"], ar: "آه، بنضل معك بعد التسليم بمتابعة وصيانة ودعم فني مستمر، وفريقنا الفني موجود 24 ساعة.", en: "Yes. We stay with you after delivery with monitoring, maintenance and ongoing support, and our technical team is available 24 hours." },
@@ -185,11 +195,12 @@
         { id: "hours", keys: ["دوام", "ساعات", "اوقات", "مفتوحين", "فاتحين", "اي ساعه", "hours", "open", "working days"], ar: "دوامنا من السبت للخميس، من 9 الصبح لـ 6 المسا. والفريق الفني والدعم الفني موجودين 24 ساعة، فبنرد عليك خلال 24 ساعة حتى لو برا الدوام.", en: "We work Saturday to Thursday, 9 am to 6 pm. Our technical and support teams are available 24 hours, so we reply within 24 hours even outside working hours." },
         { id: "contact", keys: ["تواصل", "اتصل", "اتصال", "رقم", "هاتف", "تلفون", "موبايل", "ايميل", "بريد", "واتس", "contact", "phone", "call", "email", "whatsapp", "number", "reach"], ar: "تقدر تحكي معنا على " + CONTACT_AR + ". أو عبّيلي اسمك ورقمك هون وبحوّلك على القسم المختص.", en: "You can reach us on " + CONTACT_EN + ". Or leave your name and number here and I'll pass you to the right team.", lead: true },
         { id: "where", keys: ["وين", "اين", "موقعكم", "عنوان", "مقر", "مكتب", "عمان", "where", "location", "address", "office", "located"], ar: "مقرنا بعمّان، منطقة الدوار السابع. إذا حابب تزورنا أو ترتب اجتماع، عبّيلي اسمك ورقمك وفريقنا بيرتب معك.", en: "We're in Amman, in the 7th Circle area. To arrange a visit or meeting, leave your name and number and our team will set it up with you.", lead: true },
-        { id: "price", keys: ["سعر", "اسعار", "تكلف", "كلفه", "بكلف", "بتكلف", "قديش بدفع", "كم بدفع", "عرض سعر", "مصاري", "price", "cost", "quote", "how much", "fee", "pricing"], ar: "السعر بيعتمد على طبيعة شغلك وحجمه، عشان هيك فريقنا بيعطيك عرض سعر خاص فيك. وفي كمان استشارة أولية مجانية على التلفون. عبّيلي اسمك ورقمك وبحوّلك عليهم.", en: "Pricing depends on the nature and size of your work, so our team prepares a quote just for you, and there's a free initial consultation by phone. Leave your name and number and I'll pass you to them.", lead: true, weight: 2 },
+        { id: "price", keys: ["سعر", "اسعار", "تكلف", "كلفه", "بكلف", "بتكلف", "قديش بدفع", "كم بدفع", "عرض سعر", "مصاري", "price", "cost", "quote", "how much", "fee", "pricing"], ar: "السعر بيعتمد على طبيعة شغلك وحجمه، عشان هيك فريقنا بيعطيك عرض سعر خاص فيك. وفي كمان استشارة أولية مجانية على التلفون. عبّيلي اسمك ورقمك وبحوّلك عليهم.", en: "Pricing depends on the nature and size of your work, so our team prepares a quote just for you, and there's a free initial consultation by phone. Leave your name and number and I'll pass you to them.", lead: true, weight: 3 },
         { id: "consult", keys: ["استشاره", "استشير", "consult", "advice"], ar: "أكيد، عنا استشارة أولية مجانية على التلفون مع فريقنا. عبّيلي اسمك ورقمك وبيتواصلوا معك.", en: "Sure, we offer a free initial consultation by phone with our team. Leave your name and number and they'll contact you.", lead: true },
         { id: "join", keys: ["انضم", "انضمام", "شراكه", "شريك", "تعاون", "استثمار", "join", "partner", "invest", "collaborat"], ar: "يا هلا! سواء حابب تتعاون مع وحدة من شركاتنا أو تنضم للمجموعة، عبّيلي اسمك ورقمك وفريقنا بيحكي معك.", en: "Great to hear! Whether you'd like to work with one of our companies or join the group, leave your name and number and our team will talk with you.", lead: true },
         { id: "jobs", keys: ["وظيف", "توظيف", "شاغر", "سيره ذاتيه", "تدريب صيفي", "تدريب طلاب", "انترن", "cv", "career", "job", "hiring", "vacanc", "intern"], ar: "بحوّلك على القسم المعني بهالخصوص. تقدر تحكي معهم على ‎+962 79 534 0107، أو تبعت إيميل على info@investco-group.com.", en: "I'll point you to the right department for that. You can call +962 79 534 0107 or email info@investco-group.com.", weight: 2 },
-        { id: "human", keys: ["موظف", "شخص", "انسان", "بدي احكي", "اكلم", "بشري", "human", "person", "agent", "someone", "representative"], ar: "أكيد. أنا مساعد آلي، وفريقنا جاهز يحكي معك. عبّيلي اسمك ورقمك وبحوّلك عليهم.", en: "Of course. I'm an automated assistant, and our team is ready to talk with you. Leave your name and number and I'll pass you to them.", lead: true },
+        { id: "human", keys: ["موظف", "شخص", "انسان", "بدي احكي", "اكلم", "بشري", "حولني", "حوّلني", "وصلني", "human", "person", "agent", "someone", "representative", "transfer me"], ar: "على راسي! أنا مساعد آلي، وإذا بدك الجواب من أهله: احذف إجابتين واستعين بصديق، وصديقك هون فريقنا. احكي معهم على واتساب ‎+962 79 534 0107 أو إيميل info@investco-group.com، أو عبّيلي اسمك ورقمك وبحوّلك عليهم هلأ.", en: "Of course! I'm an automated assistant, so time for a lifeline: phone a friend, and your friend here is our team. Reach them on WhatsApp +962 79 534 0107 or info@investco-group.com, or leave your name and number and I'll connect you now.", lead: true, lifeline: true, weight: 1, ar2: "على راسي! أنا مساعد آلي، وفريقنا جاهز يحكي معك. احكي معهم على واتساب ‎+962 79 534 0107 أو إيميل info@investco-group.com، أو عبّيلي اسمك ورقمك وبحوّلك عليهم هلأ.", en2: "Of course! I'm an automated assistant, and our team is ready to talk with you. Reach them on WhatsApp +962 79 534 0107 or info@investco-group.com, or leave your name and number and I'll connect you now." },
+        { id: "confused", keys: ["محتار", "محتاره", "حيران", "مش عارف", "مش متاكد", "ما بعرف", "مش فاهم", "مش واضح", "تايه", "confused", "not sure", "don't know", "dont know", "unsure"], ar: "ليش محتار؟ ولا يهمك، احذف إجابتين واستعين بصديق! فريقنا بيسمع منك وبيدلّك على الأنسب لشغلك بدون أي التزام. احكي معهم على واتساب ‎+962 79 534 0107 أو إيميل info@investco-group.com، أو عبّيلي اسمك ورقمك وبحوّلك عليهم.", en: "Not sure which way to go? No problem, use a lifeline: phone a friend! Our team will listen and point you to what fits your business, with no commitment. Reach them on WhatsApp +962 79 534 0107 or info@investco-group.com, or leave your name and number and I'll connect you.", lead: true, lifeline: true, weight: 2, ar2: "ولا يهمك، فريقنا بيسمع منك وبيدلّك على الأنسب لشغلك بدون أي التزام. احكي معهم على واتساب ‎+962 79 534 0107 أو إيميل info@investco-group.com، أو عبّيلي اسمك ورقمك وبحوّلك عليهم.", en2: "No problem, our team will listen and point you to what fits your business, with no commitment. Reach them on WhatsApp +962 79 534 0107 or info@investco-group.com, or leave your name and number and I'll connect you." },
     ];
 
     /* -------------------------------------------------------------- helpers */
@@ -296,8 +307,10 @@
             return { text: best.faq[L], link: { href: CO[best.faq.co].href, label: CO[best.faq.co].name }, chips: best.faq.co, lead: !!best.faq.lead };
         }
         var g = best.gen;
+        var text = g.lifeline && lifelineUsed ? g[L + "2"] : g[L];
+        if (g.lifeline) lifelineUsed = true;
         return {
-            text: g[L],
+            text: text,
             lead: !!g.lead,
             chips: g.chips,
             closing: !!g.closing,
@@ -323,6 +336,7 @@
             })
             .then(function (data) {
                 if (!data || typeof data.reply !== "string" || !data.reply.trim()) throw new Error("empty");
+                if (data.reply.indexOf("استعين بصديق") !== -1 || /phone a friend/i.test(data.reply)) lifelineUsed = true;
                 return { text: data.reply.trim(), lead: !!data.lead, link: data.link || null };
             })
             .finally(function () {
@@ -332,7 +346,7 @@
 
     /* ------------------------------------------------------------------ UI */
     var root, launcher, panel, log, input, form, teaser, chipsBox;
-    var opened = false, busy = false, started = false, asked = 0, offered = false;
+    var opened = false, busy = false, started = false, asked = 0, offered = false, lifelineUsed = false;
 
     var ROSETTE =
         '<svg viewBox="-110 -110 220 220" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.6">' +
@@ -406,6 +420,8 @@
         sendBtn.type = "submit";
         sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>';
         form.appendChild(input);
+        var micBtn = voiceButton();
+        if (micBtn) form.appendChild(micBtn);
         form.appendChild(sendBtn);
 
         var note = el("p", "ichat-note");
@@ -433,6 +449,7 @@
             input.placeholder = t("placeholder");
             input.setAttribute("aria-label", t("placeholder"));
             sendBtn.setAttribute("aria-label", t("send"));
+            if (micBtn) micBtn.setAttribute("aria-label", micBtn.classList.contains("is-live") ? t("micStop") : t("mic"));
             note.textContent = t("note");
             teaser.textContent = t("teaser");
             root._labels = labels;
@@ -477,6 +494,76 @@
                 setTimeout(hideTeaser, 9000);
             }, 7000);
         }
+    }
+
+    /* --------------------------------------------------- voice (speech to text) */
+    // The visitor talks, the browser turns it into text, and Saif answers it like a typed question.
+    // Uses the browser's own speech recognition (Chrome, Edge, Safari); the button is hidden where it isn't available.
+    var Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function voiceButton() {
+        if (!Recognition) return null;
+        var btn = el("button", "ichat-mic");
+        btn.type = "button";
+        btn.innerHTML = '<i class="fa-solid fa-microphone" aria-hidden="true"></i>';
+        var rec = null, finalText = "", before = "";
+
+        function stop(send) {
+            if (!rec) return;
+            var r = rec;
+            rec = null;
+            btn.classList.remove("is-live");
+            btn.setAttribute("aria-label", t("mic"));
+            input.placeholder = t("placeholder");
+            try { r.stop(); } catch (e) {}
+            if (send && input.value.trim()) form.requestSubmit ? form.requestSubmit() : sendFromInput();
+        }
+
+        btn.addEventListener("click", function () {
+            if (rec) return stop(true);
+            if (busy) return;
+            rec = new Recognition();
+            rec.lang = lang() === "ar" ? "ar-JO" : "en-US";
+            rec.interimResults = true;
+            rec.continuous = false;
+            rec.maxAlternatives = 1;
+            finalText = "";
+            before = input.value.trim();
+            btn.classList.add("is-live");
+            btn.setAttribute("aria-label", t("micStop"));
+            input.placeholder = t("listening");
+
+            rec.onresult = function (e) {
+                var interim = "";
+                for (var i = e.resultIndex; i < e.results.length; i++) {
+                    if (e.results[i].isFinal) finalText += e.results[i][0].transcript;
+                    else interim += e.results[i][0].transcript;
+                }
+                input.value = (before ? before + " " : "") + (finalText + interim).trim();
+                grow();
+            };
+            rec.onerror = function (e) {
+                var r = rec;
+                rec = null;
+                btn.classList.remove("is-live");
+                input.placeholder = t("placeholder");
+                if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+                    botSay({ text: t("micDenied"), chips: chipsBox._kind || "companies" });
+                } else if (e.error === "no-speech") {
+                    botSay({ text: t("micNothing"), chips: chipsBox._kind || "companies" });
+                }
+            };
+            rec.onend = function () {
+                if (rec) stop(true);
+            };
+            try { rec.start(); } catch (err) { stop(false); }
+        });
+        btn.setAttribute("aria-label", t("mic"));
+        return btn;
+    }
+
+    function sendFromInput() {
+        send(input.value);
     }
 
     function hideTeaser() {
@@ -623,13 +710,27 @@
             // After several questions, offer the team once (the AI follows the same rule itself).
             if (!CHAT_ENDPOINT && asked >= 5 && !offered && !res.lead && !preset) {
                 offered = true;
+                var ll = !lifelineUsed;
+                lifelineUsed = true;
                 res = {
                     text: res.text + "\n\n" + (lang() === "ar"
-                        ? "وإذا حابب تدخل بالتفاصيل أكثر، فريقنا بيقدر يفيدك أحسن مني. عبّيلي اسمك ورقمك وبحوّلك عليهم."
-                        : "If you'd like to go into more detail, our team can help you better than I can. Leave your name and number and I'll pass you to them."),
+                        ? (ll ? "وإذا حابب ندخل بالتفاصيل أكثر، احذف إجابتين واستعين بصديق: فريقنا بيفيدك أحسن مني. " : "وإذا حابب تدخل بالتفاصيل أكثر، فريقنا بيقدر يفيدك أحسن مني. ") + "عبّيلي اسمك ورقمك وبحوّلك عليهم."
+                        : (ll ? "If you'd like to go deeper, time for a lifeline: phone a friend. Our team can help you better than I can. " : "If you'd like to go into more detail, our team can help you better than I can. ") + "Leave your name and number and I'll pass you to them."),
                     link: res.link,
                     chips: res.chips,
                     lead: true,
+                };
+            }
+            if (res.lead && !lifelineUsed) {
+                lifelineUsed = true;
+                res = {
+                    text: (lang() === "ar"
+                        ? "هون بصراحة بنصحك تحذف إجابتين وتستعين بصديق، والصديق هو فريقنا! "
+                        : "Honestly, this is the moment for a lifeline: phone a friend, and the friend is our team! ") + res.text,
+                    link: res.link,
+                    chips: res.chips,
+                    lead: true,
+                    closing: res.closing,
                 };
             }
             if (res.lead) offered = true;

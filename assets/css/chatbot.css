@@ -653,3 +653,58 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* ---------- voice input ---------- */
+.ichat-mic {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ichat-green);
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition:
+        background-color 150ms var(--ease-out),
+        color 150ms var(--ease-out),
+        transform 120ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .ichat-mic:hover {
+        background: var(--gold-soft, rgba(198, 161, 91, 0.14));
+    }
+}
+.ichat-mic:active {
+    transform: scale(0.94);
+}
+.ichat-mic.is-live {
+    background: #b3261e;
+    color: #fff;
+}
+.ichat-mic.is-live::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 2px solid rgba(179, 38, 30, 0.45);
+    border-radius: inherit;
+    animation: ichat-pulse 1.2s ease-out infinite;
+}
+@keyframes ichat-pulse {
+    from {
+        opacity: 1;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 0;
+        transform: scale(1.35);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ichat-mic.is-live::after {
+        animation: none;
+    }
+}
