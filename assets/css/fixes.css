@@ -88,3 +88,10 @@ nav[aria-label="Breadcrumb"] a:hover {
         min-height: 44px;
     }
 }
+
+/* Phones and tablets: hide the custom round video buttons; the browser's own controls are used instead */
+@media (max-width: 767px), (pointer: coarse) {
+    .hero-slide-controls {
+        display: none !important;
+    }
+}

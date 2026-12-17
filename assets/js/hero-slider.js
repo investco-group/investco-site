@@ -19,6 +19,19 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     var LOGO_DURATION = 6000;
+    /* Phones and tablets use the browser's own video controls (pause, sound, fullscreen, speed);
+       the custom round buttons are hidden there by CSS. */
+    var nativeControlsQuery = window.matchMedia("(max-width: 767px), (pointer: coarse)");
+
+    function useNativeControls() {
+        return nativeControlsQuery.matches;
+    }
+
+    function applyControlsMode() {
+        if (video) {
+            video.controls = useNativeControls();
+        }
+    }
     var current = 0;
     var timer = null;
 
@@ -172,7 +185,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         var fullscreenElement = document.fullscreenElement || document.webkitFullscreenElement;
         if (!fullscreenElement) {
-            video.controls = false;
+            video.controls = useNativeControls();
         }
     }
 
@@ -201,8 +214,15 @@ document.addEventListener("DOMContentLoaded", function () {
         document.addEventListener("fullscreenchange", resetFullscreenControls);
         document.addEventListener("webkitfullscreenchange", resetFullscreenControls);
         video.addEventListener("webkitendfullscreen", function () {
-            video.controls = false;
+            video.controls = useNativeControls();
         });
+    }
+
+    applyControlsMode();
+    if (typeof nativeControlsQuery.addEventListener === "function") {
+        nativeControlsQuery.addEventListener("change", applyControlsMode);
+    } else if (typeof nativeControlsQuery.addListener === "function") {
+        nativeControlsQuery.addListener(applyControlsMode);
     }
 
     goTo(0);
