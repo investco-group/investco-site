@@ -89,9 +89,23 @@ nav[aria-label="Breadcrumb"] a:hover {
     }
 }
 
-/* Phones and tablets: hide the custom round video buttons; the browser's own controls are used instead */
+/* Phones and tablets: no buttons over the hero video. The browser's own controls are used,
+   and the dots below switch between the video and the logo slide. */
 @media (max-width: 767px), (pointer: coarse) {
-    .hero-slide-controls {
+    .hero-slide-controls,
+    .hero-slider-nav {
         display: none !important;
+    }
+    /* dots sit just under the video, clear of the slogan and the browser's control bar */
+    .hero-media.hero-slider {
+        overflow: visible;
+        margin-block-end: 3rem;
+    }
+    .hero-media.hero-slider .hero-slide {
+        overflow: hidden;
+        border-radius: inherit;
+    }
+    .hero-slider .hero-slider-dots {
+        inset-block-end: -3.1rem;
     }
 }
