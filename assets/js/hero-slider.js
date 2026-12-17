@@ -19,12 +19,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     var LOGO_DURATION = 6000;
-    /* Phones and tablets use the browser's own video controls (pause, sound, fullscreen, speed);
-       the custom round buttons are hidden there by CSS. */
-    var nativeControlsQuery = window.matchMedia("(max-width: 767px), (pointer: coarse)");
+    /* Every screen uses the browser's own video controls (pause, sound, fullscreen, speed);
+       the custom round buttons and side arrows are hidden by CSS. */
+    var nativeControlsQuery = window.matchMedia("all");
 
     function useNativeControls() {
-        return nativeControlsQuery.matches;
+        return true;
     }
 
     function applyControlsMode() {
