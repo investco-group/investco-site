@@ -154,6 +154,7 @@
         ["iso-14001-environmental-management", "ISO 14001", ["14001"]],
         ["iso-45001-occupational-health-and-safety", "ISO 45001", ["45001"]],
         ["iso-21384-3-unmanned-aircraft-systems", "ISO 21384-3", ["21384", "drone", "uas", "درون", "طائرات بدون طيار", "طائرة بدون طيار"]],
+        ["iso-22716-cosmetics-good-manufacturing-practices", "ISO 22716", ["22716", "cosmetic", "cosmetics", "مستحضرات التجميل", "تجميل", "كوزمتكس"]],
         ["iso-22000-food-safety-management", "ISO 22000", ["22000"]],
         ["iso-iec-27001-information-security", "ISO/IEC 27001", ["27001"]],
         ["iso-iec-27701-privacy-information-management", "ISO/IEC 27701", ["27701"]],
