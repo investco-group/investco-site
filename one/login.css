@@ -1,0 +1,8 @@
+[hidden]{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:#0b3d2e}
+#login .box{background:var(--card);border-radius:16px;padding:30px 28px;width:min(420px,100%);border-top:5px solid #c6a15b}
+#login img{width:76px;height:76px;border-radius:14px;display:block;margin:0 auto 12px}#login h1{text-align:center;font-size:24px;margin-bottom:18px}
+#login label{display:block;margin:12px 0 4px;font-weight:500}#login .keep{font-weight:400;margin-top:16px}#login button{width:100%;margin-top:10px}#login p{margin:10px 0 0;min-height:1em}.okmsg{color:var(--ok)}
+#login code{font-size:14px;user-select:all;overflow-wrap:anywhere}
+.brandname{letter-spacing:.14em;font-weight:600;white-space:nowrap}.brandname b{color:#a97f35;font-weight:700}#side .brandname{font-size:14px;letter-spacing:.1em}#side .brandname b{color:#dcb871}
+#login h1.brandname{margin-bottom:2px}#login .tag1{text-align:center;color:var(--soft);margin:0 0 14px}

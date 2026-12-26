@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>INVESTCO ONE</title>
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+<div id="login" hidden>
+  <div class="box">
+    <img src="logo.jpg" alt="INVESTCO GROUP">
+    <h1 class="brandname" dir="ltr">INVESTCO <b>ONE</b></h1>
+    <p class="tag1">نظام إدارة الأعمال والمحاسبة</p>
+    <form id="l-form" hidden>
+      <label for="l-email">البريد الإلكتروني</label><input id="l-email" type="email" autocomplete="username" dir="ltr" required>
+      <label for="l-pass">كلمة المرور</label><input id="l-pass" type="password" autocomplete="current-password" dir="ltr" required>
+      <label class="keep" for="l-keep"><input id="l-keep" type="checkbox">البقاء مسجلاً على هذا الجهاز</label>
+      <p id="l-msg" role="alert"></p>
+      <button class="p" id="l-go" type="submit">تسجيل الدخول</button>
+      <button id="l-forgot" type="button">تعيين كلمة المرور أو نسيتها</button>
+    </form>
+    <form id="n-form" hidden>
+      <p>مرحباً بك. أدخل اسمك الكامل، وسيظهر في سجل التعديلات. لا يمكن تغييره لاحقاً من النظام.</p>
+      <label for="n-name">الاسم الكامل</label><input id="n-name" maxlength="60" autocomplete="name" required>
+      <p id="n-msg" class="err" role="alert"></p>
+      <button class="p" type="submit">متابعة</button>
+      <button type="button" data-out>تسجيل الخروج</button>
+    </form>
+    <form id="x-form" hidden>
+      <p id="x-text"></p><p dir="ltr"><code id="x-uid"></code></p>
+      <button type="button" data-out>تسجيل الخروج</button>
+    </form>
+  </div>
+</div>
+<div id="train"></div>
+<div id="app" hidden>
+  <div id="side">
+    <div class="brand"><img src="logo.jpg" alt=""><span class="brandname" dir="ltr">INVESTCO <b>ONE</b></span><button id="menu" type="button" aria-expanded="false">القائمة</button></div>
+    <nav id="nav" aria-label="القائمة الرئيسية"></nav>
+  </div>
+  <main id="main"><p>جارٍ فتح النظام…</p></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="lib/firebase-app-compat.js"></script>
+<script src="lib/firebase-auth-compat.js"></script>
+<script src="lib/firebase-firestore-compat.js"></script>
+<script src="ledger.js"></script>
+<script src="pdf.js"></script>
+<script src="fb.js"></script>
+</body>
+</html>
