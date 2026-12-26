@@ -65,6 +65,6 @@
     };
     window.XLSX_URL = 'lib/xlsx.full.min.js';
     window.claude = { use: async n => ns[n] || null, me: () => me, signOut: out };
-    show(''); const s = document.createElement('script'); s.src = 'app.js'; document.body.append(s);
+    show(''); const s = document.createElement('script'); s.src = 'app.js?v=3'; document.body.append(s);
   }
 })();
